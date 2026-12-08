@@ -94,6 +94,7 @@ Ces opérations sont atomiques, ce qui permet d'éviter les pertes de mises à j
 
 ![alt text](/captures/capture3.png)
 
+
 *Figure : incrémentation et décrémentation d'un compteur dans Redis.*
 
 ### 1.5. Gestion de la durée de vie des clés
