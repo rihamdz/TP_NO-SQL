@@ -1,0 +1,351 @@
+# ==================================================
+# TP1 - Bases de donnees NoSQL
+# Partie 1 : Redis
+# Riham KADDOUR BAKIR
+# ==================================================
+
+# 1. CONNEXION AU SERVEUR
+# --------------------------------------------------
+
+PING
+
+
+# 2. MANIPULATION DES CLES ET VALEURS (CRUD)
+# --------------------------------------------------
+
+# Creation
+SET demo "Bonjour"
+
+# Lecture
+GET demo
+
+# Modification
+SET demo "Bonsoir"
+GET demo
+
+# Suppression
+DEL demo
+GET demo
+
+
+# 3. COMPTEURS ET ATOMICITE
+# --------------------------------------------------
+
+SET visiteurs 0
+
+# Incrementation
+INCR visiteurs
+INCR visiteurs
+INCR visiteurs
+
+GET visiteurs
+
+# Decrementation
+DECR visiteurs
+GET visiteurs
+
+
+# 4. DUREE DE VIE DES CLES (TTL)
+# --------------------------------------------------
+
+SET maCle "maValeur"
+
+# Verification de la duree de vie initiale
+TTL maCle
+
+# Expiration apres 60 secondes
+EXPIRE maCle 60
+TTL maCle
+GET maCle
+
+# Attendre au moins 60 secondes avant de continuer
+TTL maCle
+GET maCle
+
+
+# 5. MANIPULATION DES LISTES (LISTS)
+# --------------------------------------------------
+
+# Ajout a droite
+RPUSH mesCours "BDA"
+RPUSH mesCours "Services Web"
+
+# Affichage de la liste
+LRANGE mesCours 0 -1
+
+# Test volontaire d'une commande incompatible
+# Resultat : WRONGTYPE
+GET mesCours
+
+# Verification du type
+TYPE mesCours
+
+# Ajout a gauche
+LPUSH mesCours "Algorithmique"
+LRANGE mesCours 0 -1
+
+# Suppression a gauche
+LPOP mesCours
+LRANGE mesCours 0 -1
+
+# Test des doublons
+RPUSH mesCours "Services Web"
+LRANGE mesCours 0 -1
+
+# Taille de la liste
+LLEN mesCours
+
+# Suppression a droite
+RPOP mesCours
+LRANGE mesCours 0 -1
+
+
+# 6. MANIPULATION DES ENSEMBLES (SETS)
+# --------------------------------------------------
+
+SADD utilisateurs "Augustin"
+SADD utilisateurs "Ines"
+SADD utilisateurs "Samir"
+SADD utilisateurs "Marc"
+
+# Test d'un doublon
+SADD utilisateurs "Marc"
+
+# Affichage et cardinalite
+SMEMBERS utilisateurs
+SCARD utilisateurs
+
+# Creation d'un deuxieme ensemble
+SADD autresUtilisateurs "Antoine" "Philippe" "Samir"
+SMEMBERS autresUtilisateurs
+
+# Union
+SUNION utilisateurs autresUtilisateurs
+
+# Intersection
+SINTER utilisateurs autresUtilisateurs
+
+# Difference
+SDIFF utilisateurs autresUtilisateurs
+
+# Suppression d'un element
+# Test realise a la fin du TP
+SREM utilisateurs "Marc"
+SREM utilisateurs "Marc"
+SMEMBERS utilisateurs
+
+------------------------------------- védio 2 ------------------------------------------
+# 7. ENSEMBLES TRIES (SORTED SETS)
+# --------------------------------------------------
+
+# Creation du classement
+ZADD score4 19 Augustin
+ZADD score4 18 Ines
+ZADD score4 14 Samir
+ZADD score4 12 Marc
+ZADD score4 8 Philippe
+
+# Classement croissant
+ZRANGE score4 0 -1
+
+# Affichage des scores
+ZRANGE score4 0 -1 WITHSCORES
+
+# Les deux premiers elements
+ZRANGE score4 0 1
+
+# Classement decroissant
+ZREVRANGE score4 0 -1 WITHSCORES
+
+# Recuperation du rang
+ZRANK score4 Augustin
+ZREVRANK score4 Augustin
+
+# Recuperation du score
+ZSCORE score4 Samir
+
+# Modification du score
+ZADD score4 20 Samir
+
+# Verification du nouveau classement
+ZREVRANGE score4 0 -1 WITHSCORES
+
+# Nombre d'elements
+ZCARD score4
+
+
+# 8. TABLES DE HACHAGE (HASHES)
+# --------------------------------------------------
+
+# Creation du premier utilisateur
+HSET user:11 username Youssef
+HSET user:11 age 31
+HSET user:11 email youssef@mail.fr
+
+HGETALL user:11
+TYPE user:11
+
+# Creation du deuxieme utilisateur
+HSET user:4 username Augustin age 5 email augustin@mail.fr
+
+HGETALL user:4
+
+# Incrementation d'un champ
+HINCRBY user:4 age 4
+
+# Consultation des champs
+HGET user:4 age
+HGET user:4 username
+
+# Consultation des valeurs
+HVALS user:4
+
+# Consultation des noms des champs
+HKEYS user:4
+
+# Nombre de champs
+HLEN user:4
+
+# Affichage complet
+HGETALL user:4
+
+# Verification de la flexibilite du schema
+HSET user:11 ville Paris
+
+HGETALL user:11
+HGETALL user:4
+
+# Consultation d'un champ inexistant
+HGET user:4 ville
+
+---------------------------------------------- védio 3 -----------------------------------------
+# 9. PUBLISH / SUBSCRIBE
+# --------------------------------------------------
+
+# Ouvrir deux terminaux connectes au meme serveur.
+# Dans chaque terminal Ubuntu, lancer redis-cli.
+
+# TERMINAL 1 : Subscriber
+SUBSCRIBE mescours user:1
+
+# TERMINAL 2 : Publisher
+PUBLISH mescours "Un nouveau cours sur MongoDB"
+PUBLISH user:1 "Bonjour user 1"
+
+# Arreter l'abonnement dans le terminal 1
+# avec Ctrl+C.
+
+# Test d'une publication sans abonne
+# Dans le terminal 2
+PUBLISH mescours "Un nouveau cours sur MongoDB"
+
+
+# 10. ABONNEMENT PAR MOTIF
+# --------------------------------------------------
+
+# TERMINAL 1 : Subscriber
+PSUBSCRIBE mes*
+
+# TERMINAL 2 : Publisher
+PUBLISH mescours "Nouveau cours"
+PUBLISH mesnotes "Une nouvelle note est arrivée"
+PUBLISH notes "Nouvelle note"
+
+# Quitter le mode abonnement avec Ctrl+C.
+
+
+# 11. GESTION DES BASES DE DONNEES
+# --------------------------------------------------
+
+# Affichage des cles de la base 0
+KEYS *
+DBSIZE
+
+# Selection de la base 1
+SELECT 1
+KEYS *
+DBSIZE
+
+# Creation d'une cle dans la base 1
+SET visiteurs 100
+GET visiteurs
+KEYS *
+
+# Retour a la base 0
+SELECT 0
+GET visiteurs
+KEYS *
+
+# Verification de la base 1
+SELECT 1
+GET visiteurs
+
+# Retour a la base par defaut
+SELECT 0
+
+
+# 12. PERSISTANCE DES DONNEES
+# --------------------------------------------------
+
+# Consultation de la configuration
+CONFIG GET save
+CONFIG GET appendonly
+CONFIG GET dir
+CONFIG GET dbfilename
+
+# Creation d'une donnee de test
+SET testPersistance "Donnee sauvegardee"
+
+# Sauvegarde sur le disque
+SAVE
+LASTSAVE
+
+# Quitter le client Redis
+EXIT
+
+# Dans le terminal Ubuntu (pas dans Redis) :
+# sudo service redis-server restart
+# redis-cli
+
+# Verification apres redemarrage
+GET testPersistance
+GET visiteurs
+KEYS *
+
+# La commande KEY * a ete testee par erreur.
+# Elle est invalide. La commande correcte est KEYS *.
+
+# Sauvegarde finale recommandee apres toutes
+# les manipulations, y compris SREM.
+SAVE
+
+EXIT
+
+
+
+-------------------------- manipulations --------------------------------------------
+# Depuis Windows (PowerShell ou CMD)
+wsl --status
+wsl
+
+# Depuis Ubuntu
+sudo apt update
+sudo apt install redis-server -y
+
+# Verification de la version
+redis-server --version
+
+# Demarrage du serveur
+sudo service redis-server start
+
+# Connexion au serveur
+redis-cli
+
+# Redemarrage du serveur
+sudo service redis-server restart
+
+# Verification du fichier de sauvegarde
+sudo ls -lh /var/lib/redis/dump.rdb
+
+# Copie du fichier de sauvegarde vers Windows
+sudo cp /var/lib/redis/dump.rdb /mnt/c/Users/kaddo/Downloads/dump.rdb
