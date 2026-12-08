@@ -69,7 +69,9 @@ GET demo
 J'ai créé la clé `demo` avec la valeur « Bonjour », puis récupéré sa valeur avec la commande `GET`. J'ai ensuite modifié cette valeur en utilisant de nouveau la commande `SET`.
 
 La commande `DEL` a renvoyé la valeur 1, indiquant que la clé a bien été supprimée. La dernière commande `GET` a renvoyé `(nil)`, ce qui confirme que la clé n'existe plus.
+
 ![alt text](/captures/capture2.png)
+
 *Figure : réalisation des opérations CRUD dans Redis.*
 
 ### 1.4. Manipulation des compteurs
@@ -89,7 +91,10 @@ GET visiteurs
 J'ai utilisé la commande `INCR` pour incrémenter le compteur et la commande `DECR` pour le décrémenter. Après trois incrémentations et une décrémentation, j'ai obtenu une valeur finale de 2.
 
 Ces opérations sont atomiques, ce qui permet d'éviter les pertes de mises à jour lorsque plusieurs clients incrémentent simultanément le même compteur.
+
 ![alt text](/captures/capture3.png)
+
+
 *Figure : incrémentation et décrémentation d'un compteur dans Redis.*
 
 ### 1.5. Gestion de la durée de vie des clés
@@ -160,7 +165,9 @@ LRANGE mesCours 0 -1
 J'ai constaté que les listes Redis conservent l'ordre des éléments et acceptent les doublons. Après l'ajout d'un deuxième élément « Services Web », la taille de la liste est passée à 3.
 
 Après la dernière suppression, la liste contient de nouveau les deux éléments « BDA » et « Services Web ».
+
 ![alt text](/captures/capture5.png)
+
 *Figure : manipulation d'une liste dans Redis.*
 
 ### 1.7. Manipulation des ensembles (Sets)
@@ -339,7 +346,9 @@ J'ai constaté que les deux messages ont été reçus dans le premier terminal.
 J'ai également testé une publication en l'absence d'abonné. La commande `PUBLISH` a renvoyé 0, ce qui montre que Redis Pub/Sub ne conserve pas les messages pour les futurs abonnés.
 
 Ce mécanisme permet ainsi de transmettre des messages en temps réel entre plusieurs clients.
+
 ![alt text](/captures/capture7.png)
+
 ![alt text](/captures/capture8.png)
 
 *Figure : communication entre deux clients Redis avec Pub/Sub.*
@@ -403,7 +412,9 @@ SELECT 0
 En changeant de base, j'ai constaté que la clé `visiteurs` possède la valeur 2 dans la base 0 et la valeur 100 dans la base 1.
 
 Cette manipulation montre que les bases logiques Redis disposent d'espaces de clés distincts au sein d'un même serveur.
+
 ![alt text](/captures/capture10.png)
+
 *Figure : sélection et manipulation des bases de données Redis.*
 
 ### 1.13. Persistance des données
@@ -438,6 +449,7 @@ KEYS *
 J'ai retrouvé les données sauvegardées avant le redémarrage, ce qui confirme le fonctionnement de la persistance RDB.
 
 ![alt text](/captures/capture11.png)
+
 ### Conclusion de la partie Redis
 
 Ce TP m'a permis de découvrir Redis, une base de données NoSQL appartenant à la famille clé-valeur. J'ai manipulé différentes structures de données, testé la gestion des données temporaires, la communication Pub/Sub ainsi que la persistance des données.
