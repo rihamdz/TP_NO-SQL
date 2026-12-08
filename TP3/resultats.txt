@@ -1,0 +1,444 @@
+
+
+
+
+
+
+
+
+# Initialisation du Replica Set
+
+{
+  ok: 1
+}
+
+# État du serveur de configuration
+
+{
+  _id: 0,
+  name: 'localhost:27019',
+  health: 1,
+  state: 1,
+  stateStr: 'PRIMARY',
+  uptime: 70,
+  infoMessage: 'Could not find member to sync from',
+  configVersion: 1,
+  configTerm: 1,
+  self: true,
+  lastHeartbeatMessage: ''
+}
+
+# Vérification du Primary
+
+db.hello().isWritablePrimary
+true
+
+# Vérification du routeur
+
+db.hello().msg
+isdbgrid
+
+# Extrait de sh.status()
+
+shards
+[]
+
+active mongoses
+[
+  {
+    '9.0.8': 1
+  }
+]
+
+autosplit
+{
+  'Currently enabled': 'yes'
+}
+
+balancer
+{
+  'Currently enabled': 'yes',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Currently running': 'no',
+  'Migration Results for the last 24 hours': 'No recent migrations'
+}
+
+# Liste des shards
+
+db.adminCommand({ listShards: 1 })
+
+{
+  shards: [],
+  ok: 1
+}
+
+# Initialisation du Shard 1
+
+{
+  ok: 1
+}
+
+# Extrait de rs.status()
+
+{
+  _id: 0,
+  name: 'localhost:20004',
+  health: 1,
+  state: 1,
+  stateStr: 'PRIMARY',
+  uptime: 34
+}
+
+db.hello().isWritablePrimary
+true
+
+# Initialisation du Shard 2
+
+{
+  ok: 1
+}
+
+db.hello().isWritablePrimary
+true
+
+# Erreur rencontrée lors de l'ajout des shards
+
+Warning: MongoshWarning: [SHAPI-10003]
+You are not connected to a mongos.
+
+MongoServerError[CommandNotFound]:
+no such command: 'addShard'
+
+# Cause
+
+Les commandes ont été exécutées depuis
+replicashard2 au lieu du routeur Mongos.
+
+# Vérification de la connexion
+
+db.hello().msg
+isdbgrid
+
+# Ajout du premier shard
+
+{
+  shardAdded: 'replicashard1',
+  ok: 1
+}
+
+# Ajout du deuxième shard
+
+{
+  shardAdded: 'replicashard2',
+  ok: 1
+}
+
+# Extrait de la liste des shards
+
+shards
+[
+  {
+    _id: 'replicashard1',
+    host: 'replicashard1/localhost:20004'
+  },
+  {
+    _id: 'replicashard2',
+    host: 'replicashard2/localhost:20005'
+  }
+]
+
+# Etat du balancer
+
+{
+  'Currently enabled': 'yes',
+  'Currently running': 'no',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Migration Results for the last 24 hours': 'No recent migrations'
+}
+
+# Activation du partitionnement
+
+{
+  ok: 1
+}
+
+# Partitionnement de la collection
+
+{
+  collectionsharded: 'mabasefilms.films',
+  ok: 1
+}
+
+# Extrait de sh.status()
+
+shardKey: {
+  titre: 1
+}
+
+unique: false
+balancing: true
+allowMigrations: true
+
+chunkMetadata: [
+  {
+    shard: 'replicashard2',
+    nChunks: 1
+  }
+]
+
+chunks: [
+  {
+    min: { titre: MinKey() },
+    max: { titre: MaxKey() },
+    'on shard': 'replicashard2'
+  }
+]
+
+# Collection créée
+
+show collections
+films
+
+# Index de la collection
+
+db.films.getIndexes()
+
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { titre: 1 }, name: 'titre_1' }
+]
+
+# Nombre de documents avant insertion
+
+db.films.countDocuments({})
+0
+# Observation pendant l'insertion des films
+
+# Avant le lancement du programme
+
+db.films.countDocuments({})
+0
+
+# Première vérification
+
+db.films.countDocuments({})
+3052
+
+# Deuxième vérification
+
+db.films.countDocuments({})
+3863
+
+# Troisième vérification
+
+db.films.countDocuments({})
+4673
+
+# Nombre final de documents
+
+db.films.countDocuments({})
+17613
+
+# Distribution des données
+
+db.films.getShardDistribution()
+
+Shard replicashard2 at replicashard2/localhost:20005
+{
+  data: '2.18MiB',
+  docs: 17613,
+  chunks: 1,
+  'estimated data per chunk': '2.18MiB',
+  'estimated docs per chunk': 17613
+}
+
+Totals
+{
+  data: '2.18MiB',
+  docs: 17613,
+  chunks: 1,
+  'Shard replicashard2': [
+    '100 % data',
+    '100 % docs in cluster',
+    '130B avg obj size on shard'
+  ]
+}
+
+# Etat du balancer
+
+{
+  'Currently running': 'no',
+  'Currently enabled': 'yes',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Migration Results for the last 24 hours': 'No recent migrations'
+}
+
+# Distribution des chunks
+
+chunkMetadata: [
+  {
+    shard: 'replicashard2',
+    nChunks: 1
+  }
+]
+
+# Distribution des documents
+
+{
+  shardName: 'replicashard2',
+  numOrphanedDocs: 0,
+  numOwnedDocuments: 17613,
+  ownedSizeBytes: 2289690,
+  orphanedSizeBytes: 0
+}
+
+# Historique des migrations
+
+db.getSiblingDB("config").changelog.find({
+    what: /^moveChunk/
+}).toArray()
+
+[]
+
+# Division du chunk
+
+sh.splitAt("mabasefilms.films", { titre: "Les Portes du Vent" })
+{ ok: 1 }
+
+# Extrait de sh.status() après division
+chunkMetadata: [{ shard: 'replicashard2', nChunks: 2 }]
+
+# Migration manuelle
+sh.moveChunk("mabasefilms.films", { titre: "Les Portes du Vent" }, "replicashard1")
+{ millis: 909, ok: 1 }
+
+# Distribution immédiatement après migration (extrait)
+Shard replicashard2: docs: 17613, chunks: 1
+Shard replicashard1: docs: 5928, chunks: 1
+Totals: docs: 23541, chunks: 2
+
+# Extrait de sh.status() après migration
+balancer
+{
+  'Currently enabled': 'yes',
+  'Currently running': 'no',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Migration Results for the last 24 hours': {
+    '1': 'Success'
+  }
+}
+shardedDataDistribution
+[
+  {
+    ns: 'config.system.sessions',
+    shards: [
+      {
+        shardName: 'replicashard1',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 32,
+        ownedSizeBytes: 3168,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'mabasefilms.films',
+    shards: [
+      {
+        shardName: 'replicashard1',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 5928,
+        ownedSizeBytes: 764712,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'replicashard2',
+        numOrphanedDocs: 5928,
+        numOwnedDocuments: 11685,
+        ownedSizeBytes: 1519050,
+        orphanedSizeBytes: 770640
+      }
+    ]
+  }
+]
+databases
+[
+        ],
+        tags: []
+      }
+    }
+  },
+  {
+    database: {
+      _id: 'mabasefilms',
+      primary: 'replicashard2',
+      version: {
+        uuid: UUID('10256783-bb9c-4510-9aac-b1e8cfbde658'),
+        timestamp: Timestamp({ t: 1796745170, i: 10 }),
+        lastMod: 1
+      }
+    },
+    collections: {
+      'mabasefilms.films': {
+        shardKey: {
+          titre: 1
+        },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          {
+            shard: 'replicashard1',
+            nChunks: 1
+          },
+          {
+            shard: 'replicashard2',
+            nChunks: 1
+          }
+        ],
+        chunks: [
+          {
+            min: {
+              titre: MinKey()
+            },
+            max: {
+              titre: 'Les Portes du Vent'
+            },
+            'on shard': 'replicashard2',
+            'last modified': Timestamp({ t: 2, i: 1 })
+          },
+          {
+            min: {
+              titre: 'Les Portes du Vent'
+            },
+            max: {
+              titre: MaxKey()
+            },
+            'on shard': 'replicashard1',
+            'last modified': Timestamp({ t: 2, i: 0 })
+          }
+        ],
+        tags: []
+      }
+    }
+  }
+]
+
+# Historique des migrations (extraits)
+moveChunk.to : from replicashard2, to replicashard1, note: 'success'
+moveChunk.from : from replicashard2, to replicashard1, note: 'success'
+
+# Comptage final
+ db.films.countDocuments({})
+17613
+
+# Bilan
+Documents appartenant à replicashard1 : 5928
+Documents appartenant à replicashard2 : 11685
+Documents orphelins sur replicashard2 lors de la vérification : 5928
+Migration manuelle réussie : 1
+Le programme Python a été interrompu avant le million de documents.
+
+
+
+0

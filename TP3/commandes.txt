@@ -1,0 +1,171 @@
+
+
+
+
+
+
+
+
+# Démarrage du Config Server - PowerShell
+
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --configsvr --replSet replicaconfig --dbpath C:\TP3-MongoDB\configsvrdb --port 27019
+
+# Connexion MongoDB Compass
+
+mongodb://localhost:27019/?directConnection=true
+
+# Initialisation du Replica Set
+
+rs.initiate({
+    _id: "replicaconfig",
+    configsvr: true,
+    members: [
+        { _id: 0, host: "localhost:27019" }
+    ]
+})
+
+# Vérification
+
+rs.status()
+
+db.hello().isWritablePrimary
+
+# Démarrage du routeur Mongos
+
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongos.exe" --configdb replicaconfig/localhost:27019
+
+# Vérification des processus Windows
+
+Get-Process mongod,mongos -ErrorAction SilentlyContinue
+
+# Arrêt de l'ancien service MongoDB (administrateur)
+
+Stop-Service -Name MongoDB
+
+# Connexion Compass
+
+mongodb://127.0.0.1:27017/
+
+# Vérification du routeur
+
+db.hello().msg
+
+sh.status()
+
+db.adminCommand({ listShards: 1 })
+
+# Démarrage du premier shard - PowerShell
+
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --replSet replicashard1 --dbpath C:\TP3-MongoDB\serv1 --shardsvr --port 20004
+
+# Connexion Compass
+
+mongodb://localhost:20004/?directConnection=true
+
+# Initialisation du premier Replica Set
+
+rs.initiate({
+    _id: "replicashard1",
+    members: [
+        { _id: 0, host: "localhost:20004" }
+    ]
+})
+
+rs.status()
+db.hello().isWritablePrimary
+
+# Démarrage du deuxième shard - PowerShell
+
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --replSet replicashard2 --dbpath C:\TP3-MongoDB\serv2 --shardsvr --port 20005
+
+# Connexion Compass
+
+mongodb://localhost:20005/?directConnection=true
+
+# Initialisation du deuxième Replica Set
+
+rs.initiate({
+    _id: "replicashard2",
+    members: [
+        { _id: 0, host: "localhost:20005" }
+    ]
+})
+
+rs.status()
+db.hello().isWritablePrimary
+
+# Ajout des shards depuis le routeur Mongos
+
+db.hello().msg
+
+sh.addShard("replicashard1/localhost:20004")
+
+sh.addShard("replicashard2/localhost:20005")
+
+# Vérification du cluster
+
+sh.status()
+
+db.adminCommand({ listShards: 1 })
+
+# Activation du partitionnement
+
+sh.enableSharding("mabasefilms")
+
+sh.shardCollection("mabasefilms.films", { "titre": 1 })
+
+# Vérification du partitionnement
+
+sh.status()
+
+use mabasefilms
+
+show collections
+
+db.films.getIndexes()
+
+db.films.countDocuments({})
+
+# Exécution du programme Python - PowerShell
+
+python monappunparun.py
+
+# Suivi du nombre de documents - Mongos
+
+db.films.countDocuments({})
+
+# Observation de la distribution
+
+db.films.getShardDistribution()
+
+# Vérification du cluster et du balancer
+
+sh.status()
+
+# Consultation de l'historique des migrations
+
+db.getSiblingDB("config").changelog.find({
+    what: /^moveChunk/
+}).toArray()
+
+# Division manuelle du chunk - Mongos
+
+sh.splitAt("mabasefilms.films", { titre: "Les Portes du Vent" })
+sh.status()
+
+# Migration manuelle vers le premier shard
+
+sh.moveChunk("mabasefilms.films", { titre: "Les Portes du Vent" }, "replicashard1")
+
+# Vérifications après migration
+
+db.films.getShardDistribution()
+sh.status()
+db.getSiblingDB("config").changelog.find({
+    what: /^moveChunk/
+}).toArray()
+db.films.countDocuments({})
+
+
+
+0
