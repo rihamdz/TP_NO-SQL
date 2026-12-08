@@ -1,0 +1,2660 @@
+test> use sample_mflix
+switched to db sample_mflix
+
+sample_mflix> db
+sample_mflix
+
+sample_mflix> show collections
+comments
+embedded_movies
+movies
+sessions
+theaters
+users
+
+
+================================================================
+=== Q1 — Films depuis 2015
+================================================================
+sample_mflix> db.movies.find({ year: { $gte: 2015 } }).limit(5)
+{
+  _id: ObjectId('573a13adf29313caabcd2b765'),
+  plot: "A new theme park is built on the original site of Jurassic Park. Everything is going well until the park's newest attraction--a genetically modified giant stealth killing machine--escapes containment and goes on a killing spree.",
+  genres: [
+    'Action',
+    'Adventure',
+    'Sci-Fi'
+  ],
+  runtime: 124,
+  metacritic: 59,
+  rated: 'PG-13',
+  cast: [
+    'Chris Pratt',
+    'Bryce Dallas Howard',
+    'Irrfan Khan',
+    "Vincent D'Onofrio"
+  ],
+  num_mflix_comments: 0,
+  poster: 'https://m.media-amazon.com/images/M/MV5BNzQ3OTY4NjAtNzM5OS00N2ZhLWJlOWUtYzYwZjNmOWRiMzcyXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_SY1000_SX677_AL_.jpg',
+  title: 'Jurassic World',
+  fullplot: '22 years after the original Jurassic Park failed, the new park (also known as Jurassic World) is open for business. After years of studying genetics the scientists on the park genetically engineer a new breed of dinosaur. When everything goes horribly wrong, will our heroes make it off the island?',
+  languages: [
+    'English'
+  ],
+  released: ISODate('2015-06-12T00:00:00.000Z'),
+  directors: [
+    'Colin Trevorrow'
+  ],
+  writers: [
+    'Rick Jaffa (screenplay)',
+    'Amanda Silver (screenplay)',
+    'Colin Trevorrow (screenplay)',
+    'Derek Connolly (screenplay)',
+    'Rick Jaffa (story)',
+    'Amanda Silver (story)',
+    'Michael Crichton (characters)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 5,
+    text: '5 nominations.'
+  },
+  lastupdated: '2015-09-11 00:21:41.630000000',
+  year: 2015,
+  imdb: {
+    rating: 7.3,
+    votes: 252556,
+    id: 369610
+  },
+  countries: [
+    'USA',
+    'China'
+  ],
+  type: 'movie'
+}
+{
+  _id: ObjectId('573a13b1f29313caabd3719d'),
+  plot: 'Twenty-four male students out of seventy-five were selected to take on randomly assigned roles of prisoners and guards in a mock prison situated in the basement of the Stanford psychology building.',
+  genres: [
+    'Drama',
+    'Thriller'
+  ],
+  runtime: 122,
+  metacritic: 68,
+  rated: 'R',
+  cast: [
+    'Billy Crudup',
+    'Michael Angarano',
+    'Moises Arias',
+    'Nicholas Braun'
+  ],
+  poster: 'https://m.media-amazon.com/images/M/MV5BMTUyNDIyMTA4NV5BMl5BanBnXkFtZTgwODM2MDMxNjE@._V1_SY1000_SX677_AL_.jpg',
+  title: 'The Stanford Prison Experiment',
+  fullplot: 'Twenty-four male students out of seventy-five were selected to take on randomly assigned roles of prisoners and guards in a mock prison situated in the basement of the Stanford psychology building.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('2015-07-17T00:00:00.000Z'),
+  directors: [
+{
+  _id: ObjectId('573a13b5f29313caabd42f7f'),
+  fullplot: "Caleb, a 26 year old coder at the world's largest internet company, wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company. But when Caleb arrives at the remote location he finds that he will have to participate in a strange and fascinating experiment in which he must interact with the world's first true artificial intelligence, housed in the body of a beautiful robot girl.",
+  imdb: {
+    rating: 7.7,
+    votes: 157543,
+    id: 470752
+  },
+  year: 2015,
+  plot: 'A young programmer is selected to participate in a ground-breaking experiment in artificial intelligence by evaluating the human qualities of a breath-taking female A.I.',
+  genres: [
+    'Drama',
+    'Mystery',
+    'Romance'
+  ],
+  rated: 'R',
+  metacritic: 78,
+  title: 'Ex Machina',
+  lastupdated: '2015-09-02 00:00:32.320000000',
+  languages: [
+    'English'
+  ],
+  writers: [
+    'Alex Garland'
+  ],
+  type: 'movie',
+  tomatoes: {
+    website: 'http://meet-ava.com/',
+    viewer: {
+      rating: 4.1,
+      numReviews: 59672,
+      meter: 86
+    },
+    dvd: ISODate('2015-07-14T00:00:00.000Z'),
+    critic: {
+      rating: 8,
+      numReviews: 209,
+      meter: 92
+    },
+    boxOffice: '$25.4M',
+    consensus: "Ex Machina leans heavier on ideas than effects, but it's still a visually polished piece of work -- and an uncommonly engaging sci-fi feature.",
+    rotten: 17,
+    production: 'A24',
+    lastUpdated: ISODate('2015-09-16T17:07:37.000Z'),
+    fresh: 192
+  },
+  poster: 'https://m.media-amazon.com/images/M/MV5BMTUxNzc0OTIxMV5BMl5BanBnXkFtZTgwNDI3NzU2NDE@._V1_SY1000_SX677_AL_.jpg',
+  num_mflix_comments: 2,
+{
+  lastupdated: '2015-09-10 17:05:15.690000000',
+  languages: [
+    'English'
+  ],
+  writers: [
+    'Edgar Wright (screenplay)',
+    'Joe Cornish (screenplay)',
+    'Adam McKay (screenplay)',
+    'Paul Rudd (screenplay)',
+    'Edgar Wright (story)',
+    'Joe Cornish (story)',
+    'Stan Lee (comic book)',
+    'Larry Lieber (comic book)',
+    'Jack Kirby (comic book)'
+  ],
+  type: 'movie',
+  tomatoes: {
+    website: 'http://www.facebook.com/antman',
+    viewer: {
+      rating: 4.1,
+      numReviews: 139461,
+      meter: 90
+    },
+    critic: {
+      rating: 6.8,
+      numReviews: 240,
+      meter: 80
+    },
+    boxOffice: '$173.2M',
+    consensus: 'Led by a charming performance from Paul Rudd, Ant-Man offers Marvel thrills on an appropriately smaller scale -- albeit not as smoothly as its most successful predecessors.',
+    rotten: 49,
+    production: 'Disney/Marvel',
+    lastUpdated: ISODate('2015-09-12T17:12:09.000Z'),
+    fresh: 191
+  },
+  poster: 'https://m.media-amazon.com/images/M/MV5BMjM2NTQ5Mzc2M15BMl5BanBnXkFtZTgwNTcxMDI2NTE@._V1_SY1000_SX677_AL_.jpg',
+  num_mflix_comments: 1,
+  released: ISODate('2015-07-17T00:00:00.000Z'),
+  awards: {
+    wins: 0,
+    nominations: 2,
+    text: '2 nominations.'
+  },
+  countries: [
+    'USA'
+  ],
+  cast: [
+    'Paul Rudd',
+    'Michael Douglas',
+    'Evangeline Lilly',
+    'Corey Stoll'
+  ],
+  directors: [
+    'Peyton Reed'
+  ],
+  runtime: 117
+}
+{
+  cast: [
+    'Alicia Vikander',
+    'Eddie Redmayne',
+    'Amber Heard',
+    'Matthias Schoenaerts'
+  ],
+  num_mflix_comments: 1,
+  poster: 'https://m.media-amazon.com/images/M/MV5BMjA0NjA4NjE2Nl5BMl5BanBnXkFtZTgwNzIxNTY2NjE@._V1_SY1000_SX677_AL_.jpg',
+  title: 'The Danish Girl',
+  fullplot: "Copenhagen, early 1920s. Danish artist, Gerda Wegener, painted her own husband, Einar Wegener (Eddie Redmayne), as a lady in her painting. When the painting gained popularity, Einar started to change his appearance into a female appearance and named himself Lili Elbe. With his feminism passion and Gerda's support, Einar - or Elbe attempted first-ever male to female sex reassignment surgery, a decision that turned into a massive change for their marriage, that Gerda realized her own husband is no longer a man or the person she married before. A childhood friend of Einar, art-dealer Hans Axgil (Matthias Schoenaerts), shows up and forms a complex love triangle with the couple.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('2015-11-27T00:00:00.000Z'),
+  directors: [
+    'Tom Hooper'
+  ],
+  writers: [
+    'David Ebershoff (novel)',
+    'Lucinda Coxon (screenplay)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-09-01 01:17:41.067000000',
+  year: 2015,
+  imdb: {
+    rating: '',
+    votes: '',
+    id: 810819
+  },
+  countries: [
+    'USA',
+    'UK'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 4.1,
+      numReviews: 300
+    },
+    lastUpdated: ISODate('2015-09-10T17:15:10.000Z')
+  }
+}
+
+
+================================================================
+=== Q2 — Films Comedy
+================================================================
+sample_mflix> db.movies.find({ genres: "Comedy" })
+{
+  _id: ObjectId('573a1390f29313caabcd4803'),
+  plot: 'Cartoon figures announce, via comic strip balloons, that they will move - and move they do, in a wildly exaggerated style.',
+  genres: [
+    'Animation',
+    'Short',
+    'Comedy'
+  ],
+  runtime: 7,
+  cast: [
+    'Winsor McCay'
+  ],
+  num_mflix_comments: 0,
+  poster: 'https://m.media-amazon.com/images/M/MV5BYzg2NjNhNTctMjUxMi00ZWU4LWI3ZjYtNTI0NTQxNThjZTk2XkEyXkFqcGdeQXVyNzg5OTk2OA@@._V1_SY1000_SX677_AL_.jpg',
+  title: 'Winsor McCay, the Famous Cartoonist of the N.Y. Herald and His Moving Comics',
+  fullplot: 'Cartoonist Winsor McCay agrees to create a large set of drawings that will be photographed and made into a motion picture. The job requires plenty of drawing supplies, and the cartoonist must also overcome some mishaps caused by an assistant. Finally, the work is done, and everyone can see the resulting animated picture.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('1911-04-08T00:00:00.000Z'),
+  directors: [
+    'Winsor McCay',
+    'J. Stuart Blackton'
+  ],
+  writers: [
+    'Winsor McCay (comic strip "Little Nemo in Slumberland")',
+    'Winsor McCay (screenplay)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-08-29 01:09:03.030000000',
+  year: 1911,
+  imdb: {
+    rating: 7.3,
+    votes: 1034,
+    id: 1737
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.4,
+      numReviews: 89,
+      meter: 47
+    },
+    lastUpdated: ISODate('2015-08-20T18:51:24.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1390f29313caabcd50e5'),
+  plot: 'The cartoonist, Winsor McCay, brings the Dinosaurus back to life in the figure of his latest creation, Gertie the Dinosaur.',
+  genres: [
+    'Animation',
+    'Short',
+    'Comedy'
+  ],
+  runtime: 12,
+  cast: [
+    'Winsor McCay',
+    'George McManus',
+    'Roy L. McCardell'
+  ],
+  num_mflix_comments: 0,
+  poster: 'https://m.media-amazon.com/images/M/MV5BMTQxNzI4ODQ3NF5BMl5BanBnXkFtZTgwNzY5NzMwMjE@._V1_SY1000_SX677_AL_.jpg',
+  title: 'Gertie the Dinosaur',
+  fullplot: 'Winsor Z. McCay bets another cartoonist that he can animate a dinosaur. So he draws a big friendly herbivore called Gertie. Then he get into his own picture. Gertie walks through the picture, eats a tree, meets her creator, and takes him carefully on her back for a ride.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('1914-09-15T00:00:00.000Z'),
+  directors: [
+    'Winsor McCay'
+  ],
+  writers: [
+    'Winsor McCay'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-08-18 01:03:15.313000000',
+  year: 1914,
+  imdb: {
+    rating: 7.3,
+    votes: 1837,
+    id: 4008
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.7,
+      numReviews: 29
+    },
+    lastUpdated: ISODate('2015-08-10T19:20:03.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1390f29313caabcd6223'),
+  plot: "Gwen's family is rich, but her parents ignore her and most of the servants push her around, so she is lonely and unhappy. Her father is concerned only with making money, and her mother ...",
+  genres: [
+    'Comedy',
+    'Drama',
+    'Family'
+  ],
+  runtime: 65,
+  cast: [
+    'Mary Pickford',
+    'Madlaine Traverse',
+    'Charles Wellesley',
+    'Gladys Fairbanks'
+  ],
+  title: 'The Poor Little Rich Girl',
+  fullplot: "Gwen's family is rich, but her parents ignore her and most of the servants push her around, so she is lonely and unhappy. Her father is concerned only with making money, and her mother cares only about her social position. But one day a servant's irresponsibility creates a crisis that causes everyone to rethink what is important to them.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('1917-03-05T00:00:00.000Z'),
+  directors: [
+    'Maurice Tourneur'
+  ],
+  writers: [
+    'Eleanor Gates (play)',
+    'Frances Marion (scenario)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-07-27 00:11:31.387000000',
+  year: 1917,
+  imdb: {
+    rating: 6.9,
+    votes: 884,
+    id: 8443
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.9,
+      numReviews: 137,
+      meter: 77
+    },
+    production: 'Artcraft',
+    lastUpdated: ISODate('2015-08-21T18:00:25.000Z')
+  },
+  num_mflix_comments: 0
+}
+{
+  _id: ObjectId('573a1390f29313caabcd6377'),
+  plot: `A rich young Easterner who has always wanted to live in "the Wild West" plans to move to a Western town. Unknown to him, the town's "wild" days are long gone, and it is an orderly, ...`,
+  genres: [
+    'Comedy',
+    'Western',
+    'Romance'
+  ],
+  runtime: 72,
+  cast: [
+    'Douglas Fairbanks',
+    'Eileen Percy',
+    'Calvert Carter',
+    'Charles Stevens'
+  ],
+  title: 'Wild and Woolly',
+  fullplot: `A rich young Easterner who has always wanted to live in "the Wild West" plans to move to a Western town. Unknown to him, the town's "wild" days are long gone, and it is an orderly, civilized place now. The townsmen, not wanting to lose a rich potential resident, contrive to make over the town to suit the young man's fantasy.`,
+  languages: [
+    'English'
+  ],
+  released: ISODate('1917-06-24T00:00:00.000Z'),
+  directors: [
+    'John Emerson'
+  ],
+  writers: [
+    'Horace B. Carpenter (story)',
+    'John Emerson',
+    'Anita Loos'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-06-05 00:40:35.137000000',
+  year: 1917,
+  imdb: {
+    rating: 6.9,
+    votes: 388,
+    id: 8775
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  num_mflix_comments: 0
+}
+{
+  _id: ObjectId('573a1391f29313caabcd68d0'),
+  plot: 'A penniless young man tries to save an heiress from kidnappers and help her secure her inheritance.',
+  genres: [
+    'Comedy',
+    'Short',
+    'Action'
+  ],
+  runtime: 22,
+  rated: 'TV-G',
+  cast: [
+    'Harold Lloyd',
+    'Mildred Davis',
+    "'Snub' Pollard",
+    'Peggy Cartwright'
+  ],
+  poster: 'https://m.media-amazon.com/images/M/MV5BNzE1OWRlNDgtMTllNi00NTZiLWIyNTktYTk0MDY1ZWUwYTc5XkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SY1000_SX677_AL_.jpg',
+  title: 'From Hand to Mouth',
+  fullplot: "As a penniless man worries about how he will manage to eat, he is joined by a young waif and her dog, who are in the same predicament. Meanwhile, across town a dishonest lawyer is working with a gang of criminals, trying to swindle an innocent young heiress out of her inheritance. As the heiress is on her way home from the lawyer's office, she notices the young man and the waif in the midst of their latest problem with the authorities, and she rescues them. Later on, the young man will have an unexpected opportunity to repay her for her kindness.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('1919-12-28T00:00:00.000Z'),
+  directors: [
+    'Alfred J. Goulding',
+    'Hal Roach'
+  ],
+  writers: [
+    'H.M. Walker (titles)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-04-17 00:16:14.220000000',
+  year: 1919,
+  imdb: {
+    rating: 7,
+    votes: 639,
+    id: 10146
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.3,
+      numReviews: 71,
+      meter: 55
+    },
+    production: 'Pathè Exchange',
+    lastUpdated: ISODate('2015-08-21T18:45:11.000Z')
+  },
+  num_mflix_comments: 0
+}
+{
+  _id: ObjectId('573a1391f29313caabcd6d40'),
+  plot: 'A tipsy doctor encounters his patient sleepwalking on a building ledge, high above the street.',
+  genres: [
+    'Comedy',
+    'Short'
+  ],
+  runtime: 26,
+  rated: 'PASSED',
+  cast: [
+    'Harold Lloyd',
+    'Roy Brooks',
+    'Mildred Davis',
+    'Wallace Howe'
+  ],
+  num_mflix_comments: 1,
+  poster: 'https://m.media-amazon.com/images/M/MV5BODliMjc3ODctYjhlOC00MDM5LTgzNmUtMjQ1MmViNDQ0NzlhXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SY1000_SX677_AL_.jpg',
+  title: 'High and Dizzy',
+  fullplot: 'After a long wait, a young doctor finally has a patient come to his office. She is a young woman whose father has brought her to be treated for sleep-walking, but the father becomes annoyed with the doctor, and takes his daughter away. Soon afterward, the young doctor shares in a drinking binge with another doctor who has built a still in his office. After a series of misadventures, the two of them wind up in the same hotel where the daughter and her father are staying, leading to some hazardous predicaments.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('1920-07-11T00:00:00.000Z'),
+  directors: [
+    'Hal Roach'
+  ],
+  writers: [
+    'Frank Terry (story)',
+    'H.M. Walker (titles)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-08-11 00:35:33.717000000',
+  year: 1920,
+  imdb: {
+    rating: 7,
+    votes: 646,
+    id: 11293
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.4,
+      numReviews: 30,
+      meter: 70
+    },
+    lastUpdated: ISODate('2015-06-27T19:17:10.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd6e2a'),
+  plot: "A newly wedded couple attempt to build a house with a prefabricated kit, unaware that a rival sabotaged the kit's component numbering.",
+  genres: [
+    'Short',
+    'Comedy'
+  ],
+  runtime: 25,
+  cast: [
+    'Buster Keaton',
+    'Sybil Seely'
+  ],
+  num_mflix_comments: 0,
+  title: 'One Week',
+  fullplot: "Buster and Sybil exit a chapel as newlyweds. Among the gifts is a portable house you easily put together in one week. It doesn't help that Buster's rival for Sybil switches the numbers on the crates containing the house parts.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('1920-09-01T00:00:00.000Z'),
+  directors: [
+    'Edward F. Cline',
+    'Buster Keaton'
+  ],
+  rated: 'TV-G',
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-05-07 01:07:01.633000000',
+  year: 1920,
+  imdb: {
+    rating: 8.3,
+    votes: 3942,
+    id: 11541
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 4.3,
+      numReviews: 752,
+      meter: 91
+    },
+    lastUpdated: ISODate('2015-09-13T18:22:19.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd6ea2'),
+  plot: 'The simple-minded son of a rich financier must find his own way in the world.',
+  genres: [
+    'Comedy'
+  ],
+  runtime: 77,
+  cast: [
+    'Edward Jobson',
+    'Beulah Booker',
+    'Edward Connelly',
+    'Edward Alexander'
+  ],
+  num_mflix_comments: 0,
+  poster: 'https://m.media-amazon.com/images/M/MV5BZDNiODA3NzQtNTBmZS00NTM3LWJlOGMtMDg2NzFiNDU2M2M3XkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SY1000_SX677_AL_.jpg',
+  title: 'The Saphead',
+  fullplot: "Nick Van Alstyne owns the Henrietta silver mine and is very rich. His son Bertie is naive and spoiled. His daughter Rose is married to shady investor Mark. Mark wrecks Bertie's wedding plans by making him take the blame for Mark's illegitimate daughter. Mark also nearly ruins the family business by selling off Henrietta stock at too low a price. Bertie, of all people, must come to the rescue on the trading floor.",
+  countries: [
+    'USA'
+  ],
+  released: ISODate('1920-09-01T00:00:00.000Z'),
+  directors: [
+    'Herbert Blachè',
+    'Winchell Smith'
+  ],
+  writers: [
+    'Bronson Howard (original play "The Henrietta")',
+    'Victor Mapes (play)',
+    'June Mathis (scenario)',
+    'Winchell Smith (play)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-06-20 00:38:08.303000000',
+  year: 1920,
+  imdb: {
+    rating: 6.2,
+    votes: 1020,
+    id: 11652
+  },
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.3,
+      numReviews: 435,
+      meter: 49
+    },
+    dvd: ISODate('2000-01-11T00:00:00.000Z'),
+    lastUpdated: ISODate('2015-06-23T19:23:34.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd71e3'),
+  plot: 'Wlliam deMille produced and directed Miss Lulu Bett, a film of extraordinary conviction and insight. It was then often the custom for unmarried women to lodge with family; thus we discover ...',
+  genres: [
+    'Comedy',
+    'Drama'
+  ],
+  runtime: 71,
+  cast: [
+    'Lois Wilson',
+    'Milton Sills',
+    'Theodore Roberts',
+    'Helen Ferguson'
+  ],
+  num_mflix_comments: 0,
+  poster: 'https://m.media-amazon.com/images/M/MV5BMTY5MTY0MzY0Ml5BMl5BanBnXkFtZTgwNjE4NDAxMjE@._V1_SY1000_SX677_AL_.jpg',
+  title: 'Miss Lulu Bett',
+  fullplot: 'Wlliam deMille produced and directed Miss Lulu Bett, a film of extraordinary conviction and insight. It was then often the custom for unmarried women to lodge with family; thus we discover Miss Lulu in a boring Midwestern town, an exploited household drudge for her sister and her overbearing brother-in-law. In the course of the story (based upon the Pulitzer Prize play and novel by Zona Gale), Lulu evolves from slavery into an attractive and self-assured woman, prepared to make her own life. Revealed through wonderful performances and clever use of props, the characters are extraordinarily solid and involving.',
+  countries: [
+    'USA'
+  ],
+  released: ISODate('1921-11-01T00:00:00.000Z'),
+  directors: [
+    'William C. de Mille'
+  ],
+  writers: [
+    'Clara Beranger (adaptation)',
+    'Zona Gale (novel)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-08-21 00:15:46.140000000',
+  year: 1921,
+  imdb: {
+    rating: 7.2,
+    votes: 204,
+    id: 12465
+  },
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 2.5,
+      numReviews: 2
+    },
+    lastUpdated: ISODate('2015-05-02T19:03:48.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd71f5'),
+  plot: 'A young man, unaccustomed to children, must accompany a young girl on a train trip.',
+  genres: [
+    'Comedy',
+    'Short'
+  ],
+  runtime: 35,
+  rated: 'PASSED',
+  cast: [
+    'Harold Lloyd',
+    'Mildred Davis',
+    'Anna Mae Bilson'
+  ],
+  poster: 'https://m.media-amazon.com/images/M/MV5BYjgzYzY1NjEtYWQxZS00ZjA4LWJlYmQtYzRjNTg3NjUwNDRlXkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SY1000_SX677_AL_.jpg',
+  title: 'Now or Never',
+  fullplot: "Mary is looking after a young child whose parents have little time for her. So, when Mary travels home to meet her childhood sweetheart, she takes the child with her. Meanwhile, her boyfriend has a mishap on the road, and is tricked out of his money by a tramp. When the tramp then hitches a ride on a train, the boyfriend does so as well. At the station, he meets Mary and the child, and they plan to re-board the train together. But difficulties arise when Mary sees her boss boarding the same train - and there is also the problem that her boyfriend doesn't have a ticket.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('1921-03-27T00:00:00.000Z'),
+  directors: [
+    'Fred C. Newmeyer',
+    'Hal Roach'
+  ],
+  writers: [
+    'H.M. Walker (titles)',
+    'Sam Taylor (scenario)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-06-25 00:02:16.613000000',
+  year: 1921,
+  imdb: {
+    rating: 6.8,
+    votes: 489,
+    id: 12512
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.8,
+      numReviews: 3
+    },
+    lastUpdated: ISODate('2015-07-16T17:59:55.000Z')
+  },
+  num_mflix_comments: 0
+}
+{
+  _id: ObjectId('573a1391f29313caabcd79e4'),
+  plot: 'The misadventures of Buster in three separate historical periods.',
+  genres: [
+    'Comedy'
+  ],
+  runtime: 63,
+  cast: [
+    'Buster Keaton',
+    'Margaret Leahy',
+    'Wallace Beery',
+    'Joe Roberts'
+  ],
+  poster: 'https://m.media-amazon.com/images/M/MV5BMjI3OTEzODA4NF5BMl5BanBnXkFtZTgwODc0NDIwMjE@._V1_SY1000_SX677_AL_.jpg',
+  title: 'Three Ages',
+  fullplot: 'In his first independently produced feature film Buster tells of love and romance through three historical ages: the Stone Age, the Roman Age, and the Modern Age.',
+  countries: [
+    'USA'
+  ],
+  released: ISODate('1923-09-24T00:00:00.000Z'),
+  directors: [
+    'Edward F. Cline',
+    'Buster Keaton'
+  ],
+  writers: [
+    'Clyde Bruckman (story)',
+    'Joseph A. Mitchell (story)',
+    'Jean C. Havez (story)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-08-05 01:02:46.273000000',
+  year: 1923,
+  imdb: {
+    rating: 7.2,
+    votes: 2628,
+    id: 14538
+  },
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.6,
+      numReviews: 1412,
+      meter: 77
+    },
+    dvd: ISODate('1999-11-23T00:00:00.000Z'),
+    critic: {
+      rating: 7.2,
+{
+  _id: ObjectId('573a1391f29313caabcd7faa'),
+  plot: 'Mrs Erlynne, the mother of Lady Windermere - her daughter does not know about her - wants to be introduced in society, so that she can marry Lord Augustus Lorton. Lord Windermere, who ...',
+  genres: [
+    'Comedy'
+  ],
+  runtime: 120,
+  rated: 'APPROVED',
+  cast: [
+    'Ronald Colman',
+    'May McAvoy',
+    'Bert Lytell',
+    'Irene Rich'
+  ],
+  num_mflix_comments: 1,
+  poster: 'https://m.media-amazon.com/images/M/MV5BZDUyYzY0ZDAtMDYwYS00ZjExLTk4ZDItYjY4OGE5M2Y5ZWViXkEyXkFqcGdeQXVyMTYxNjkxOQ@@._V1_SY1000_SX677_AL_.jpg',
+  title: "Lady Windermere's Fan",
+  fullplot: 'Mrs Erlynne, the mother of Lady Windermere - her daughter does not know about her - wants to be introduced in society, so that she can marry Lord Augustus Lorton. Lord Windermere, who helped her with a cheque, invites her to his wifes birthday-party, but Lady Windermere thinks, she has reason to be jealous, so she decides to leave her husband and go to Lord Darlington, who is pining for her. Mrs Erlynne finds this out and tries to prevent her of this mistake, but her daughter leaves her fan in Lord Darlingtons residence.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('1925-12-26T00:00:00.000Z'),
+  directors: [
+    'Ernst Lubitsch'
+  ],
+  writers: [
+    'Oscar Wilde (by)',
+    'Julien Josephson (adapted to the screen by)',
+    'Maude Fulton (titles by)',
+    'Eric Locke (titles by)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-08-22 00:15:14.157000000',
+  year: 1925,
+  imdb: {
+    rating: 7.6,
+    votes: 630,
+    id: 16004
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.7,
+      numReviews: 153,
+      meter: 76
+    },
+    lastUpdated: ISODate('2015-08-16T19:14:59.000Z')
+  }
+}
+{
+  title: 'Ella Cinders',
+  fullplot: 'Poor Ella Cinders is much abused by her evil step-mother and step-sisters. When she wins a local beauty contest she jumps at the chance to get out of her dead-end life and go to Hollywood, where she is promised a job in the movies. When she arrives in Hollywood, she discoves that the contest was a scam and the job non-existant. But through pluck, luck, and talent, she makes it in the movies anyway, and finds true love.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('1926-06-06T00:00:00.000Z'),
+  directors: [
+    'Alfred E. Green'
+  ],
+  writers: [
+    'Mervyn LeRoy (story)',
+    'Frank Griffin (story)',
+    'Mervyn LeRoy (scenario)',
+    'Frank Griffin (scenario)',
+    'George Marion Jr. (titles)',
+    'William M. Conselman (comic strip)',
+    'Charles Plumb (comic strip)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-09-02 00:38:57.710000000',
+  year: 1926,
+  imdb: {
+    rating: 8.1,
+    votes: 694,
+    id: 16822
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 0,
+      numReviews: 7
+    },
+    production: 'First National Pictures Inc.',
+    lastUpdated: ISODate('2015-07-20T18:05:14.000Z')
+  }
+}
+{
+  num_mflix_comments: 0,
+  poster: 'https://m.media-amazon.com/images/M/MV5BMTcxMTEwMTIzNl5BMl5BanBnXkFtZTgwMzYzODYwMjE@._V1_SY1000_SX677_AL_.jpg',
+  title: "For Heaven's Sake",
+  fullplot: "The Uptown Boy, J. Harold Manners (Lloyd) is a millionaire playboy who falls for the Downtown Girl, Hope (Ralston) who works in Brother Paul's (Weigel) mission. In order to build up attendance, and win Hope's attention, Harold runs through town causing trouble, and winds up with a crowd chasing him right into the mission. He eventually wins the girl and they marry, but not without some interference from his high-brow friends.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('1926-04-05T00:00:00.000Z'),
+  directors: [
+    'Sam Taylor'
+  ],
+  writers: [
+    'Ted Wilde (story)',
+    'John Grey (story)',
+    'Clyde Bruckman (story)',
+    'Ralph Spence (titles)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-08-19 00:35:01.953000000',
+  year: 1926,
+  imdb: {
+    rating: 7.6,
+    votes: 918,
+    id: 16895
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.6,
+      numReviews: 87,
+      meter: 92
+    },
+    production: 'Paramount Studios',
+    lastUpdated: ISODate('2015-07-06T18:07:59.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd8543'),
+  plot: 'A meek Belgian soldier (Harry Langdon) fighting in World War I receives penpal letters and a photo from "Mary Brown", an American girl he has never met. He becomes infatuated with her by ...',
+  genres: [
+    'Comedy'
+  ],
+  runtime: 75,
+  cast: [
+    'Harry Langdon',
+    'Priscilla Bonner',
+    'Gertrude Astor',
+    'William V. Mong'
+  ],
+  num_mflix_comments: 2,
+  poster: 'https://m.media-amazon.com/images/M/MV5BMTYyMjE0OTQ2NF5BMl5BanBnXkFtZTcwNTUxMDIzMQ@@._V1_SY1000_SX677_AL_.jpg',
+  title: 'The Strong Man',
+  fullplot: 'A meek Belgian soldier (Harry Langdon) fighting in World War I receives penpal letters and a photo from "Mary Brown", an American girl he has never met. He becomes infatuated with her by long distance. After the war, the young Belgian journeys to America as assistant to a theatrical "strong man", Zandow the Great (Arthur Thalasso). While in America, he searches for Mary Brown... and he finds her, just as word comes that Zandow is incapacitated and the little nebbish must go on stage in his place.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('1926-09-19T00:00:00.000Z'),
+  directors: [
+    'Frank Capra'
+  ],
+  writers: [
+    'Arthur Ripley (story)',
+    'Hal Conklin (adapted by)',
+    'Robert Eddy (adapted by)',
+    'Reed Heustis (titles by)',
+    'Clarence Hennecke (adaptation)',
+    'James Langdon (adaptation)',
+    'Tim Whelan (adaptation)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-08-22 00:10:17.500000000',
+  year: 1926,
+  imdb: {
+    rating: 6.8,
+    votes: 547,
+    id: 17437
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.7,
+      numReviews: 165,
+      meter: 84
+    },
+    lastUpdated: ISODate('2015-08-26T18:32:52.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd8780'),
+  plot: 'A salesgirl with plenty of "it" (sex appeal) pursues a handsome playboy.',
+  genres: [
+    'Comedy',
+    'Romance'
+  ],
+  runtime: 72,
+  rated: 'PASSED',
+  cast: [
+    'Clara Bow',
+    'Antonio Moreno',
+    'William Austin',
+    'Priscilla Bonner'
+  ],
+  num_mflix_comments: 1,
+  poster: 'https://m.media-amazon.com/images/M/MV5BMTAxNTg3NzgxMzJeQTJeQWpwZ15BbWU4MDIyOTA4MDIx._V1_SY1000_SX677_AL_.jpg',
+  title: 'It',
+  fullplot: "Shopgirl Betty Lou has designs on Cyrus Waltham, the handsome owner of the department store where she works. Waltham, though, doesn't even know Betty Lou is around. In hopes of attracting Waltham's attention, she accepts a date with his best friend, Monty, under the condition that they dine at the Ritz, where Waltham also has a dinner date that evening. Her plan works and in no time at all she and Waltham are contemplating marriage. The romance cools when a newspaper reporter mistakenly writes a story depicting Betty Lou as an unwed mother.",
+  countries: [
+    'USA'
+  ],
+  released: ISODate('1927-02-15T00:00:00.000Z'),
+  directors: [
+    'Clarence G. Badger',
+    'Josef von Sternberg'
+  ],
+  writers: [
+    'Elinor Glyn (story)',
+    'Hope Loring (screen play)',
+    'Louis D. Lighton (screen play)',
+    'George Marion Jr. (titles)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-08-06 00:01:15.977000000',
+  year: 1927,
+  imdb: {
+    rating: 7.5,
+    votes: 2025,
+    id: 18033
+  },
+  type: 'movie',
+{
+  _id: ObjectId('573a1391f29313caabcd8979'),
+  plot: 'Among the residents of a theatrical boarding house is the last member of a once great acting family, down on his luck. When an offer to star in a London "Hamlet" comes, he takes lessons ...',
+  genres: [
+    'Comedy',
+    'Drama'
+  ],
+  runtime: 60,
+  cast: [
+    'Nancy Nash',
+    'Earle Foxe',
+    'Grant Withers',
+    'Lydia Yeamans Titus'
+  ],
+  num_mflix_comments: 3,
+  title: 'Upstream',
+  fullplot: 'Among the residents of a theatrical boarding house is the last member of a once great acting family, down on his luck. When an offer to star in a London "Hamlet" comes, he takes lessons from a faded former star, and goes on to huge success as he forgets his old friends.',
+  languages: [
+    'English'
+  ],
+  released: ISODate('1927-01-30T00:00:00.000Z'),
+  directors: [
+    'John Ford'
+  ],
+  writers: [
+    'Randall Faye',
+    'Wallace Smith (story)'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-06-20 00:36:05.633000000',
+  year: 1927,
+  imdb: {
+    rating: 6.2,
+    votes: 179,
+    id: 18530
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.5,
+      numReviews: 6
+    },
+    lastUpdated: ISODate('2015-09-15T17:25:39.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd8cf4'),
+  plot: 'Mickey Mouse, piloting a steamboat, delights his passenger, Minnie, by making musical instruments out of the menagerie on deck.',
+  genres: [
+    'Animation',
+    'Family',
+    'Comedy'
+  ],
+  runtime: 8,
+  cast: [
+    'Walt Disney'
+  ],
+  num_mflix_comments: 0,
+  poster: 'https://m.media-amazon.com/images/M/MV5BNTkzMTIzMTQzNV5BMl5BanBnXkFtZTgwMzk4NzYwMjE@._V1_SY1000_SX677_AL_.jpg',
+  title: 'Steamboat Willie',
+  fullplot: `Mickey is piloting a steamboat when Captain Pete comes to the bridge and throws him off. They stop to pick up cargo. Minnie just misses the boat and Mickey uses the crane to grab her. She drops her sheet music of "Turkey in the Straw" and a goat eats it. With help from Mickey, she cranks the goat's tail, and it plays the tune. Mickey accompanies on percussion and by torturing various animals, until Pete comes down and puts a stop to it, putting Mickey to work peeling potatoes. While this is the first sound Mickey Mouse, there's no dialog.`,
+  languages: [
+    'English'
+  ],
+  released: ISODate('1930-08-11T00:00:00.000Z'),
+  directors: [
+    'Ub Iwerks',
+    'Walt Disney'
+  ],
+  awards: {
+    wins: 1,
+    nominations: 0,
+    text: '1 win.'
+  },
+  lastupdated: '2015-08-28 00:19:58.017000000',
+  year: 1928,
+  imdb: {
+    rating: 7.7,
+    votes: 4230,
+    id: 19422
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.8,
+      numReviews: 2925,
+      meter: 83
+    },
+    lastUpdated: ISODate('2015-07-01T19:03:21.000Z')
+  }
+}
+{
+  _id: ObjectId('573a1391f29313caabcd9269'),
+  plot: 'Spendthrift Willie Leyland again returns to the family home in London penniless. His father is none too pleased but Willie smooth-talks him into letting him stay. At the same time he turns ...',
+  genres: [
+    'Comedy',
+    'Romance'
+  ],
+  runtime: 72,
+  rated: 'TV-G',
+  cast: [
+    'Ronald Colman',
+    'Frederick Kerr',
+    'Loretta Young',
+    'David Torrence'
+  ],
+  title: 'The Devil to Pay!',
+  fullplot: "Spendthrift Willie Leyland again returns to the family home in London penniless. His father is none too pleased but Willie smooth-talks him into letting him stay. At the same time he turns the charm on Dorothy Hope, whose father is big in linoleum and who, before Willie's arrival, was about to become engaged to a Russian aristocrat.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('1930-12-20T00:00:00.000Z'),
+  directors: [
+    'George Fitzmaurice'
+  ],
+  writers: [
+    'Frederick Lonsdale (story)',
+    'Benjamin Glazer (screen adaptation)'
+  ],
+  awards: {
+    wins: 0,
+    nominations: 1,
+    text: '1 nomination.'
+  },
+  lastupdated: '2015-06-12 10:10:41.833000000',
+  year: 1930,
+  imdb: {
+    rating: 6.7,
+    votes: 268,
+    id: 20821
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 3.3,
+      numReviews: 70,
+      meter: 50
+    },
+    lastUpdated: ISODate('2015-07-24T19:06:28.000Z')
+  },
+  num_mflix_comments: 0
+}
+  runtime: 87,
+  rated: 'PASSED',
+  cast: [
+    'Virginia Cherrill',
+    'Florence Lee',
+    'Harry Myers',
+    'Al Ernest Garcia'
+  ],
+  poster: 'https://m.media-amazon.com/images/M/MV5BY2I4MmM1N2EtM2YzOS00OWUzLTkzYzctNDc5NDg2N2IyODJmXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_SY1000_SX677_AL_.jpg',
+  title: 'City Lights',
+  fullplot: "A tramp falls in love with a beautiful blind girl. Her family is in financial trouble. The tramp's on-and-off friendship with a wealthy man allows him to be the girl's benefactor and suitor.",
+  languages: [
+    'English'
+  ],
+  released: ISODate('1931-03-07T00:00:00.000Z'),
+  directors: [
+    'Charles Chaplin'
+  ],
+  writers: [
+    'Charles Chaplin'
+  ],
+  awards: {
+    wins: 3,
+    nominations: 0,
+    text: '3 wins.'
+  },
+  lastupdated: '2015-09-06 00:10:05.493000000',
+  year: 1931,
+  imdb: {
+    rating: 8.6,
+    votes: 93912,
+    id: 21749
+  },
+  countries: [
+    'USA'
+  ],
+  type: 'movie',
+  tomatoes: {
+    viewer: {
+      rating: 4.4,
+      numReviews: 26133,
+      meter: 96
+    },
+    dvd: ISODate('2000-02-08T00:00:00.000Z'),
+    critic: {
+      rating: 9,
+      numReviews: 42,
+      meter: 98
+    },
+    lastUpdated: ISODate('2015-09-14T17:11:11.000Z'),
+    rotten: 1,
+    production: 'Twentieth Century Fox Home Entertainment',
+    fresh: 41
+  },
+  num_mflix_comments: 0
+}
+Type "it" for more
+
+
+================================================================
+=== Q3 — Films entre 2000 et 2005
+================================================================
+sample_mflix> db.movies.find({year: {$gte: 2000, $lte: 2005}}, {title: 1, year: 1}).pretty()
+{
+  _id: ObjectId('573a1393f29313caabcdcb42'),
+  title: 'Kate & Leopold',
+  year: 2001
+}
+{
+  _id: ObjectId('573a1398f29313caabceb1fe'),
+  title: 'Crime and Punishment',
+  year: 2002
+}
+{
+  _id: ObjectId('573a139af29313caabcf0718'),
+  year: 2001,
+  title: 'Glitter'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0782'),
+  year: 2000,
+  title: 'In the Mood for Love'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0809'),
+  year: 2003,
+  title: 'The Manson Family'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0869'),
+  title: 'The Dancer Upstairs',
+  year: 2002
+}
+{
+  _id: ObjectId('573a139af29313caabcf0d0b'),
+  year: 2000,
+  title: 'State and Main'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0e7f'),
+  title: 'April Captains',
+  year: 2000
+}
+{
+  _id: ObjectId('573a139af29313caabcf0e8d'),
+  year: 2000,
+  title: 'Chicken Run'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0e9d'),
+  year: 2005,
+  title: 'Fantastic Four'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0ea6'),
+  year: 2002,
+  title: 'Frida'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0eb3'),
+  year: 2001,
+  title: 'From Hell'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0ec0'),
+  year: 2001,
+  title: 'Kate & Leopold'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0eef'),
+  title: 'Mission: Impossible II',
+  year: 2000
+}
+{
+  _id: ObjectId('573a139af29313caabcf0ef8'),
+  year: 2000,
+  title: 'The Million Dollar Hotel'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0f07'),
+  year: 2001,
+  title: 'The Lord of the Rings: The Fellowship of the Ring'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0f11'),
+  year: 2001,
+  title: 'The Shipping News'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0f1a'),
+  year: 2002,
+  title: 'Resident Evil'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0f51'),
+  year: 2000,
+  title: 'X-Men'
+}
+{
+  _id: ObjectId('573a139af29313caabcf0f58'),
+  year: 2000,
+  title: "The Emperor's New Groove"
+}
+Type "it" for more
+
+
+================================================================
+=== Q4 — Drama et Romance
+================================================================
+sample_mflix> db.movies.find({genres: {$all: ["Drama", "Romance"]}}, {title: 1, genres: 1})
+{
+  _id: ObjectId('573a1391f29313caabcd70b4'),
+  genres: [
+    'Drama',
+    'Romance',
+    'War'
+  ],
+  title: 'The Four Horsemen of the Apocalypse'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7a34'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'A Woman of Paris: A Drama of Fate'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7b98'),
+  genres: [
+    'Drama',
+    'Romance',
+    'Thriller'
+  ],
+  title: 'He Who Gets Slapped'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7da6'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'Wild Oranges'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd89aa'),
+  genres: [
+    'Drama',
+    'Romance',
+    'War'
+  ],
+  title: 'Wings'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd91d7'),
+  genres: [
+    'Drama',
+    'Romance',
+    'Thriller'
+  ],
+  title: 'The Big House'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd9264'),
+  genres: [
+    'Romance',
+    'Drama'
+  ],
+  title: 'The Divorcee'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd93aa'),
+  genres: [
+    'Romance',
+    'Drama'
+  ],
+  title: 'Morocco'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd944c'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'Romance'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd952a'),
+  genres: [
+    'Drama',
+    'Romance',
+    'War'
+  ],
+  title: 'Westfront 1918'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd9600'),
+  genres: [
+    'Comedy',
+    'Drama',
+    'Romance'
+  ],
+  title: 'City Lights'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd9688'),
+  genres: [
+    'Crime',
+    'Drama',
+    'Romance'
+  ],
+  title: 'A Free Soul'
+}
+{
+  _id: ObjectId('573a1392f29313caabcd97a7'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'Mèdchen in Uniform'
+}
+{
+  _id: ObjectId('573a1392f29313caabcd98c3'),
+  genres: [
+    'Drama',
+    'Romance',
+    'Adventure'
+  ],
+  title: 'Tabu: A Story of the South Seas'
+}
+{
+  _id: ObjectId('573a1392f29313caabcd9a76'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'Forbidden'
+}
+{
+  _id: ObjectId('573a1392f29313caabcd9aab'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'Grand Hotel'
+}
+{
+  _id: ObjectId('573a1392f29313caabcd9c5d'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'Red Dust'
+}
+{
+  _id: ObjectId('573a1392f29313caabcd9caa'),
+  genres: [
+    'Adventure',
+    'Drama',
+    'Romance'
+  ],
+  title: 'Shanghai Express'
+}
+{
+  _id: ObjectId('573a1392f29313caabcd9cce'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: "Smilin' Through"
+}
+{
+  _id: ObjectId('573a1392f29313caabcd9dee'),
+  genres: [
+    'Drama',
+    'Romance'
+  ],
+  title: 'Baby Face'
+}
+Type "it" for more
+
+
+================================================================
+=== Q5 — Films sans rated
+================================================================
+sample_mflix> db.movies.find({rated: {$exists: false}}, {title: 1})
+{
+  _id: ObjectId('573a1390f29313caabcd4803'),
+  title: 'Winsor McCay, the Famous Cartoonist of the N.Y. Herald and His Moving Comics'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd50e5'),
+  title: 'Gertie the Dinosaur'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd516c'),
+  title: 'In the Land of the Head Hunters'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd5293'),
+  title: 'The Perils of Pauline'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd5a93'),
+  title: 'Civilization'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd6223'),
+  title: 'The Poor Little Rich Girl'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd6377'),
+  title: 'Wild and Woolly'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd63d6'),
+  title: 'The Blue Bird'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd6ea2'),
+  title: 'The Saphead'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd71e3'),
+  title: 'Miss Lulu Bett'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd72f0'),
+  title: "Tol'able David"
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7472'),
+  title: 'Foolish Wives'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7616'),
+  title: 'Salomè'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7626'),
+  title: 'Robin Hood'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd79e4'),
+  title: 'Three Ages'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7b98'),
+  title: 'He Who Gets Slapped'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7c9e'),
+  title: 'Peter Pan'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7db6'),
+  title: 'White Shadows'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd820b'),
+  title: 'Beau Geste'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd8268'),
+  title: 'The Black Pirate'
+}
+Type "it" for more
+
+
+================================================================
+=== Q6 — Nombre par année
+================================================================
+sample_mflix> db.movies.aggregate([
+...   {$group: {_id: "$year", total: {$sum: 1}}},
+...   {$sort: {_id: 1}}
+... ])
+{
+  _id: 1896,
+  total: 2
+}
+{
+  _id: 1903,
+  total: 1
+}
+{
+  _id: 1909,
+  total: 1
+}
+{
+  _id: 1911,
+  total: 2
+}
+{
+  _id: 1913,
+  total: 1
+}
+{
+  _id: 1914,
+  total: 3
+}
+{
+  _id: 1915,
+  total: 2
+}
+{
+  _id: 1916,
+  total: 2
+}
+{
+  _id: 1917,
+  total: 2
+}
+{
+  _id: 1918,
+  total: 1
+}
+{
+  _id: 1919,
+  total: 1
+}
+{
+  _id: 1920,
+  total: 4
+}
+{
+  _id: 1921,
+  total: 5
+}
+{
+  _id: 1922,
+  total: 3
+}
+{
+  _id: 1923,
+  total: 2
+}
+{
+  _id: 1924,
+  total: 6
+}
+{
+  _id: 1925,
+  total: 3
+}
+{
+  _id: 1926,
+  total: 6
+}
+{
+  _id: 1927,
+  total: 4
+}
+{
+  _id: 1928,
+  total: 8
+}
+Type "it" for more
+
+
+================================================================
+=== Q7 — Moyenne IMDb par genre
+================================================================
+sample_mflix> db.movies.aggregate([
+...   {$unwind: "$genres"},
+...   {$group: {_id: "$genres", moyenne: {$avg: "$imdb.rating"}}},
+...   {$sort: {moyenne: -1}}
+... ])
+{
+  _id: 'Film-Noir',
+  moyenne: 7.397402597402598
+}
+{
+  _id: 'Short',
+  moyenne: 7.377574370709382
+}
+{
+  _id: 'Documentary',
+  moyenne: 7.365679824561403
+}
+{
+  _id: 'News',
+  moyenne: 7.252272727272728
+}
+{
+  _id: 'History',
+  moyenne: 7.1696100917431185
+}
+{
+  _id: 'War',
+  moyenne: 7.128591954022989
+}
+{
+  _id: 'Biography',
+  moyenne: 7.087984189723319
+}
+{
+  _id: 'Talk-Show',
+  moyenne: 7
+}
+{
+  _id: 'Animation',
+  moyenne: 6.89669603524229
+}
+{
+  _id: 'Music',
+  moyenne: 6.883333333333334
+}
+{
+  _id: 'Western',
+  moyenne: 6.823553719008264
+}
+{
+  _id: 'Drama',
+  moyenne: 6.803377338624768
+}
+{
+  _id: 'Sport',
+  moyenne: 6.749041095890411
+}
+{
+  _id: 'Crime',
+  moyenne: 6.688585405625764
+}
+{
+  _id: 'Musical',
+  moyenne: 6.665831435079727
+}
+{
+  _id: 'Romance',
+  moyenne: 6.6564272782136396
+}
+{
+  _id: 'Mystery',
+  moyenne: 6.527425044091711
+}
+{
+  _id: 'Adventure',
+  moyenne: 6.493680884676145
+}
+{
+  _id: 'Comedy',
+  moyenne: 6.450214658080344
+}
+{
+  _id: 'Fantasy',
+  moyenne: 6.3829847908745245
+}
+Type "it" for more
+
+
+================================================================
+=== Q8 — Nombre par pays
+================================================================
+sample_mflix> db.movies.aggregate([
+...   {$unwind: "$countries"},
+...   {$group: {_id: "$countries", total: {$sum: 1}}},
+...   {$sort: {total: -1}}
+... ])
+{
+  _id: 'USA',
+  total: 10921
+}
+{
+  _id: 'UK',
+  total: 2652
+}
+{
+  _id: 'France',
+  total: 2647
+}
+{
+  _id: 'Germany',
+  total: 1494
+}
+{
+  _id: 'Canada',
+  total: 1260
+}
+{
+  _id: 'Italy',
+  total: 1217
+}
+{
+  _id: 'Japan',
+  total: 786
+}
+{
+  _id: 'Spain',
+  total: 675
+}
+{
+  _id: 'India',
+  total: 564
+}
+{
+  _id: 'Australia',
+  total: 470
+}
+{
+  _id: 'Sweden',
+  total: 402
+}
+{
+  _id: 'Belgium',
+  total: 364
+}
+{
+  _id: 'Hong Kong',
+  total: 357
+}
+{
+  _id: 'Netherlands',
+  total: 337
+}
+{
+  _id: 'Finland',
+  total: 322
+}
+{
+  _id: 'Denmark',
+  total: 308
+}
+{
+  _id: 'Russia',
+  total: 290
+}
+{
+  _id: 'South Korea',
+  total: 278
+}
+{
+  _id: 'China',
+  total: 275
+}
+{
+  _id: 'West Germany',
+  total: 246
+}
+Type "it" for more
+
+
+================================================================
+=== Q9 — Top 5 réalisateurs
+================================================================
+sample_mflix> db.movies.aggregate([
+...   {$unwind: "$directors"},
+...   {$group: {_id: "$directors", total: {$sum: 1}}},
+...   {$sort: {total: -1}},
+...   {$limit: 5}
+... ])
+{
+  _id: 'Woody Allen',
+  total: 40
+}
+{
+  _id: 'Martin Scorsese',
+  total: 32
+}
+{
+  _id: 'Takashi Miike',
+  total: 31
+}
+{
+  _id: 'Sidney Lumet',
+  total: 29
+}
+{
+  _id: 'John Ford',
+  total: 29
+}
+
+
+================================================================
+=== Q10 — Tri par note IMDb
+================================================================
+sample_mflix> db.movies.aggregate([
+...   {$sort: {"imdb.rating": -1}},
+...   {$project: {title: 1, "imdb.rating": 1}}
+... ])
+{
+  _id: ObjectId('573a13ebf29313caabdd0ec5'),
+  title: 'Junior',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13f8f29313caabde9156'),
+  title: 'Hallway',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a1393f29313caabcddbed'),
+  title: 'La nao capitana',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13d9f29313caabdaa62d'),
+  title: 'Convenience',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13eef29313caabdd6ff4'),
+  title: 'A Sunday Kind of Love',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13f9f29313caabde9ae6'),
+  title: 'Les oiseaux de passage',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13f9f29313caabdea062'),
+  title: 'Un monstruo de mil cabezas',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13f9f29313caabdea13a'),
+  title: 'Techo y comida',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13eff29313caabdd7db8'),
+  title: 'Absent Minded',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13f9f29313caabdeaa87'),
+  title: 'Kaili Blues',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13f9f29313caabdeaf9b'),
+  title: 'Manoman',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13e8f29313caabdcb41c'),
+  title: 'Emergency Exit: Young Italians Abroad',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13dff29313caabdb909e'),
+  title: 'Manhattan Romance',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13dcf29313caabdb2dec'),
+  title: 'Anomalisa',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13edf29313caabdd41ff'),
+  title: 'Como funcionan casi todas las cosas',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13f9f29313caabdeb5d1'),
+  title: 'A Sinner in Mecca',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13e5f29313caabdc418e'),
+  title: 'Adama',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13faf29313caabdec056'),
+  title: 'Alice in Earnestland',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13faf29313caabdec42e'),
+  title: 'Desde allè',
+  imdb: {
+    rating: ''
+  }
+}
+{
+  _id: ObjectId('573a13faf29313caabdeca97'),
+  title: 'Tryapichnyy soyuz',
+  imdb: {
+    rating: ''
+  }
+}
+Type "it" for more
+
+
+================================================================
+=== Q11 — Ajouter etat
+================================================================
+sample_mflix> db.movies.updateOne({title: "Jaws"}, {$set: {etat: "culte"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+================================================================
+=== Q12 — Incrémenter les votes
+================================================================
+sample_mflix> db.movies.updateOne({title: "Inception"}, {$inc: {"imdb.votes": 100}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+================================================================
+=== Q13 — Supprimer poster
+================================================================
+sample_mflix> db.movies.updateMany({}, {$unset: {poster: ""}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 21349,
+  modifiedCount: 18044,
+  upsertedCount: 0
+}
+
+
+================================================================
+=== Q14 — Modifier le réalisateur
+================================================================
+sample_mflix> db.movies.updateOne({title: "Titanic"}, {$set: {directors: ["James Cameron"]}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+================================================================
+=== Q15 — Maximum par décennie
+================================================================
+sample_mflix> db.movies.aggregate([
+...   {$match: {"imdb.rating": {$exists: true}}},
+...   {$project: {
+...     title: 1,
+...     decade: {$subtract: ["$year", {$mod: ["$year", 10]}]},
+...     "imdb.rating": 1
+...   }},
+...   {$group: {_id: "$decade", maxRating: {$max: "$imdb.rating"}}},
+...   {$sort: {_id: 1}}
+... ])
+MongoServerError[Location7157718]: Executor error during aggregate command on namespace: sample_mflix.movies :: caused by :: $mod only supports numeric types
+
+
+================================================================
+=== Q16 — Titres commençant par Star
+================================================================
+sample_mflix> db.movies.find({title: /^Star/}, {title: 1})
+{
+  _id: ObjectId('573a1395f29313caabce10cc'),
+  title: 'Stars'
+}
+{
+  _id: ObjectId('573a1396f29313caabce37ff'),
+  title: 'Star!'
+}
+{
+  _id: ObjectId('573a1396f29313caabce4248'),
+  title: 'Start the Revolution Without Me'
+}
+{
+  _id: ObjectId('573a1396f29313caabce57f7'),
+  title: 'Stardust'
+}
+{
+  _id: ObjectId('573a1397f29313caabce68f6'),
+  title: 'Star Wars: Episode IV - A New Hope'
+}
+{
+  _id: ObjectId('573a1397f29313caabce7509'),
+  title: 'Starcrash'
+}
+{
+  _id: ObjectId('573a1397f29313caabce750b'),
+  title: 'Starting Over'
+}
+{
+  _id: ObjectId('573a1397f29313caabce7546'),
+  title: 'Star Trek: The Motion Picture'
+}
+{
+  _id: ObjectId('573a1397f29313caabce77d9'),
+  title: 'Star Wars: Episode V - The Empire Strikes Back'
+}
+{
+  _id: ObjectId('573a1397f29313caabce7b29'),
+  title: 'Stardust Memories'
+}
+{
+  _id: ObjectId('573a1397f29313caabce8744'),
+  title: 'Star Trek II: The Wrath of Khan'
+}
+{
+  _id: ObjectId('573a1397f29313caabce8746'),
+  title: 'Starstruck'
+}
+{
+  _id: ObjectId('573a1397f29313caabce8cdb'),
+  title: 'Star Wars: Episode VI - Return of the Jedi'
+}
+{
+  _id: ObjectId('573a1398f29313caabce8d86'),
+  title: 'Star 80'
+}
+{
+  _id: ObjectId('573a1398f29313caabce9442'),
+  title: 'Star Trek III: The Search for Spock'
+}
+{
+  _id: ObjectId('573a1398f29313caabce9470'),
+  title: 'Starman'
+}
+{
+  _id: ObjectId('573a1398f29313caabcea2c9'),
+  title: 'Star Trek IV: The Voyage Home'
+}
+{
+  _id: ObjectId('573a1398f29313caabceb24a'),
+  title: 'Stars and Bars'
+}
+{
+  _id: ObjectId('573a1398f29313caabceba9a'),
+  title: 'Star Trek V: The Final Frontier'
+}
+{
+  _id: ObjectId('573a1399f29313caabcecbf6'),
+  title: 'Star Trek VI: The Undiscovered Country'
+}
+Type "it" for more
+
+
+================================================================
+=== Q17 — Plus de deux genres
+================================================================
+sample_mflix> db.movies.find({$where: "this.genres.length > 2"}, {title: 1, genres: 1})
+{
+  _id: ObjectId('573a1390f29313caabcd4803'),
+  genres: [
+    'Animation',
+    'Short',
+    'Comedy'
+  ],
+  title: 'Winsor McCay, the Famous Cartoonist of the N.Y. Herald and His Moving Comics'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd50e5'),
+  genres: [
+    'Animation',
+    'Short',
+    'Comedy'
+  ],
+  title: 'Gertie the Dinosaur'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd587d'),
+  genres: [
+    'Biography',
+    'Crime',
+    'Drama'
+  ],
+  title: 'Regeneration'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd6223'),
+  genres: [
+    'Comedy',
+    'Drama',
+    'Family'
+  ],
+  title: 'The Poor Little Rich Girl'
+}
+{
+  _id: ObjectId('573a1390f29313caabcd6377'),
+  genres: [
+    'Comedy',
+    'Western',
+    'Romance'
+  ],
+  title: 'Wild and Woolly'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd68d0'),
+  genres: [
+    'Comedy',
+    'Short',
+    'Action'
+  ],
+  title: 'From Hand to Mouth'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd6f98'),
+  genres: [
+    'Crime',
+    'Drama',
+    'Mystery'
+  ],
+  title: 'The Ace of Hearts'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd70b4'),
+  genres: [
+    'Drama',
+    'Romance',
+    'War'
+  ],
+  title: 'The Four Horsemen of the Apocalypse'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7616'),
+  genres: [
+    'Biography',
+    'Drama',
+    'History'
+  ],
+  title: 'Salomè'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7626'),
+  genres: [
+    'Adventure',
+    'Romance',
+    'Family'
+  ],
+  title: 'Robin Hood'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7b98'),
+  genres: [
+    'Drama',
+    'Romance',
+    'Thriller'
+  ],
+  title: 'He Who Gets Slapped'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7c9e'),
+  genres: [
+    'Adventure',
+    'Fantasy',
+    'Family'
+  ],
+  title: 'Peter Pan'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7d4e'),
+  genres: [
+    'Adventure',
+    'Family',
+    'Fantasy'
+  ],
+  title: 'The Thief of Bagdad'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd7e6e'),
+  genres: [
+    'Adventure',
+    'Romance',
+    'Western'
+  ],
+  title: 'Clash of the Wolves'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd820b'),
+  genres: [
+    'Action',
+    'Adventure',
+    'Drama'
+  ],
+  title: 'Beau Geste'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd8319'),
+  genres: [
+    'Action',
+    'Comedy',
+    'Romance'
+  ],
+  title: "For Heaven's Sake"
+}
+{
+  _id: ObjectId('573a1391f29313caabcd883d'),
+  genres: [
+    'Biography',
+    'Drama',
+    'History'
+  ],
+  title: 'Napoleon'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd89aa'),
+  genres: [
+    'Drama',
+    'Romance',
+    'War'
+  ],
+  title: 'Wings'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd8c6b'),
+  genres: [
+    'Drama',
+    'History',
+    'War'
+  ],
+  title: 'Storm Over Asia'
+}
+{
+  _id: ObjectId('573a1391f29313caabcd8cf4'),
+  genres: [
+    'Animation',
+    'Family',
+    'Comedy'
+  ],
+  title: 'Steamboat Willie'
+}
+Type "it" for more
+
+
+================================================================
+=== Q18 — Films de Christopher Nolan
+================================================================
+sample_mflix> db.movies.find({directors: "Christopher Nolan"}, {title: 1, year: 1, "imdb.rating": 1})
+{
+  _id: ObjectId('573a139df29313caabcf8dd4'),
+  imdb: {
+    rating: 7.6
+  },
+  year: 1998,
+  title: 'Following'
+}
+{
+  _id: ObjectId('573a13a0f29313caabd05acc'),
+  imdb: {
+    rating: 8.5
+  },
+  year: 2000,
+  title: 'Memento'
+}
+{
+  _id: ObjectId('573a13a5f29313caabd1605f'),
+  imdb: {
+    rating: 7.2
+  },
+  year: 2002,
+  title: 'Insomnia'
+}
+{
+  _id: ObjectId('573a13aef29313caabd2c349'),
+  title: 'Batman Begins',
+  year: 2005,
+  imdb: {
+    rating: 8.3
+  }
+}
+{
+  _id: ObjectId('573a13b5f29313caabd42722'),
+  imdb: {
+    rating: 9
+  },
+  year: 2008,
+  title: 'The Dark Knight'
+}
+{
+  _id: ObjectId('573a13b6f29313caabd45b78'),
+  imdb: {
+    rating: 8.5
+  },
+  year: 2006,
+  title: 'The Prestige'
+}
+{
+  _id: ObjectId('573a13b9f29313caabd4ddff'),
+  imdb: {
+    rating: 8.7
+  },
+  year: 2014,
+  title: 'Interstellar'
+}
+{
+  _id: ObjectId('573a13c4f29313caabd6cc80'),
+  imdb: {
+    rating: 8.5
+  },
+  year: 2012,
+  title: 'The Dark Knight Rises'
+}
+{
+  _id: ObjectId('573a13c5f29313caabd6ee61'),
+  imdb: {
+    rating: 8.8
+  },
+  year: 2010,
+  title: 'Inception'
+}
+
+
+================================================================
+=== Q19 — Créer un index
+================================================================
+sample_mflix> db.movies.createIndex({year: 1})
+year_1
+
+
+================================================================
+=== Q20 — Afficher les index
+================================================================
+sample_mflix> db.movies.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  {
+    v: 2,
+    key: { _fts: 'text', _ftsx: 1 },
+    name: 'cast_text_fullplot_text_genres_text_title_text',
+    weights: { cast: 1, fullplot: 1, genres: 1, title: 1 },
+    default_language: 'english',
+    language_override: 'language',
+    textIndexVersion: 3
+  },
+  { v: 2, key: { year: 1 }, name: 'year_1' }
+]
+
+
+================================================================
+=== Q21 — Comparer avec index
+================================================================
+sample_mflix> db.movies.find({year: 1995}).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'sample_mflix.movies',
+    parsedQuery: {
+      year: {
+        '$eq': 1995
+      }
+    },
+    indexFilterSet: false,
+    queryHash: '50D85948',
+    planCacheShapeHash: '50D85948',
+    planCacheKey: '1DD2439E',
+    optimizationTimeMillis: 6,
+    optimizationTimeMicros: 6043,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'sample_mflix.movies',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'sample_mflix.movies',
+    rejectedPlans: []
+
+
+================================================================
+=== Q22 — Supprimer l'index
+================================================================
+sample_mflix> db.movies.dropIndex({year: 1})
+{ nIndexesWas: 3, ok: 1 }
+
+
+================================================================
+=== Q21 — Comparer sans index (Q21)
+================================================================
+sample_mflix> db.movies.find({year: 1995}).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'sample_mflix.movies',
+    parsedQuery: {
+      year: {
+        '$eq': 1995
+      }
+    },
+    indexFilterSet: false,
+    queryHash: '50D85948',
+    planCacheShapeHash: '50D85948',
+    planCacheKey: '10629AE6',
+    optimizationTimeMillis: 0,
+    optimizationTimeMicros: 223,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: {
+        year: {
+          '$eq': 1995
+        }
+      },
+      nss: 'sample_mflix.movies',
+      direction: 'forward'
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 372,
+    executionTimeMillis: 26,
+    executionTimeMicros: 26123,
+    totalKeysExamined: 0,
+    totalDocsExamined: 21349,
+    executionStages: {
+      isCached: false,
+      stage: 'COLLSCAN',
+
+
+================================================================
+=== Q23 — Créer un index composé
+================================================================
+sample_mflix> db.movies.createIndex({year: 1, "imdb.rating": -1})
+year_1_imdb.rating_-1
+
+sample_mflix>

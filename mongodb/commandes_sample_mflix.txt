@@ -1,0 +1,101 @@
+use sample_mflix
+
+// Q1 — Films depuis 2015
+db.movies.find({ year: { $gte: 2015 } }).limit(5)
+
+// Q2 — Films Comedy
+db.movies.find({ genres: "Comedy" })
+
+// Q3 — Films entre 2000 et 2005
+db.movies.find({year: {$gte: 2000, $lte: 2005}}, {title: 1, year: 1}).pretty()
+
+// Q4 — Drama et Romance
+db.movies.find({genres: {$all: ["Drama", "Romance"]}}, {title: 1, genres: 1})
+
+// Q5 — Films sans rated
+db.movies.find({rated: {$exists: false}}, {title: 1})
+
+// Q6 — Nombre par année
+db.movies.aggregate([
+  {$group: {_id: "$year", total: {$sum: 1}}},
+  {$sort: {_id: 1}}
+])
+
+// Q7 — Moyenne IMDb par genre
+db.movies.aggregate([
+  {$unwind: "$genres"},
+  {$group: {_id: "$genres", moyenne: {$avg: "$imdb.rating"}}},
+  {$sort: {moyenne: -1}}
+])
+
+// Q8 — Nombre par pays
+db.movies.aggregate([
+  {$unwind: "$countries"},
+  {$group: {_id: "$countries", total: {$sum: 1}}},
+  {$sort: {total: -1}}
+])
+
+// Q9 — Top 5 réalisateurs
+db.movies.aggregate([
+  {$unwind: "$directors"},
+  {$group: {_id: "$directors", total: {$sum: 1}}},
+  {$sort: {total: -1}},
+  {$limit: 5}
+])
+
+// Q10 — Tri par note IMDb
+db.movies.aggregate([
+  {$sort: {"imdb.rating": -1}},
+  {$project: {title: 1, "imdb.rating": 1}}
+])
+
+// Q11 — Ajouter etat
+db.movies.updateOne({title: "Jaws"}, {$set: {etat: "culte"}})
+
+// Q12 — Incrémenter les votes
+db.movies.updateOne({title: "Inception"}, {$inc: {"imdb.votes": 100}})
+
+// Q13 — Supprimer poster
+db.movies.updateMany({}, {$unset: {poster: ""}})
+
+// Q14 — Modifier le réalisateur
+db.movies.updateOne({title: "Titanic"}, {$set: {directors: ["James Cameron"]}})
+
+// Q15 — Maximum par décennie
+db.movies.aggregate([
+  {$match: {"imdb.rating": {$exists: true}}},
+  {$project: {
+    title: 1,
+    decade: {$subtract: ["$year", {$mod: ["$year", 10]}]},
+    "imdb.rating": 1
+  }},
+  {$group: {_id: "$decade", maxRating: {$max: "$imdb.rating"}}},
+  {$sort: {_id: 1}}
+])
+
+// Q16 — Titres commençant par Star
+db.movies.find({title: /^Star/}, {title: 1})
+
+// Q17 — Plus de deux genres
+db.movies.find({$where: "this.genres.length > 2"}, {title: 1, genres: 1})
+
+// Q18 — Films de Christopher Nolan
+db.movies.find({directors: "Christopher Nolan"}, {title: 1, year: 1, "imdb.rating": 1})
+
+// Q19 — Créer un index
+db.movies.createIndex({year: 1})
+
+// Q20 — Afficher les index
+db.movies.getIndexes()
+
+// Q21 — Comparer avec index
+db.movies.find({year: 1995}).explain("executionStats")
+
+// Q22 — Supprimer l’index
+db.movies.dropIndex({year: 1})
+
+// Q21 — Comparer sans index (Q21)
+db.movies.find({year: 1995}).explain("executionStats")
+
+// Q23 — Créer un index composé
+db.movies.createIndex({year: 1, "imdb.rating": -1})
