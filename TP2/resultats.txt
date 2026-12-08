@@ -1,0 +1,179 @@
+TP2 - MongoDB : résultats des manipulations
+Extraits des sorties obtenues 
+1. Préparation et démarrage
+Version MongoDB : 9.0.8 (Windows amd64).
+Ports 27018, 27019 et 27020 en écoute (Listen).
+
+2. Initialisation (27018)
+rs.initiate(...) : { ok: 1 }
+db.hello().isWritablePrimary : true
+rs.add("localhost:27019") : { ok: 1 }
+rs.add("localhost:27020") : { ok: 1 }
+rs.status() : extrait
+set: 'monReplicaSet'
+majorityVoteCount: 2
+writeMajorityCount: 2
+votingMembersCount: 3
+[
+  { serveur: 'localhost:27018', role: 'PRIMARY', health: 1 },
+  { serveur: 'localhost:27019', role: 'SECONDARY', health: 1 },
+  { serveur: 'localhost:27020', role: 'SECONDARY', health: 1 }
+]
+rs.config() : extrait
+_id: 'monReplicaSet', version: 5, term: 1
+Chaque membre : arbiterOnly: false, priority: 1, votes: 1
+heartbeatIntervalMillis: 2000
+heartbeatTimeoutSecs: 10
+electionTimeoutMillis: 10000
+
+3. Insertion (27018)
+use demo1
+switched to db demo1
+db.createCollection("personne")
+{ ok: 1 }
+db.personne.insertMany(...)
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1808131f3d54a12cecf922'),
+    '1': ObjectId('6b1808131f3d54a12cecf923'),
+    '2': ObjectId('6b1808131f3d54a12cecf924')
+  }
+}
+db.personne.find()
+{ _id: ObjectId('6b1808131f3d54a12cecf922'), nom: 'Ali' }
+{ _id: ObjectId('6b1808131f3d54a12cecf923'), nom: 'Sara' }
+{ _id: ObjectId('6b1808131f3d54a12cecf924'), nom: 'Amine' }
+db.personne.countDocuments()
+3
+
+4. Lecture (27019)
+db.hello().secondary
+true
+Première consultation dans la base test :
+db.personne.countDocuments()
+0
+use demo1
+switched to db demo1
+show collections
+personne
+db.personne.find()
+{ _id: ObjectId('6b1808131f3d54a12cecf922'), nom: 'Ali' }
+{ _id: ObjectId('6b1808131f3d54a12cecf924'), nom: 'Amine' }
+{ _id: ObjectId('6b1808131f3d54a12cecf923'), nom: 'Sara' }
+db.personne.countDocuments()
+3
+
+5. Tentative d'écriture (27019)
+db.hello().secondary
+true
+db.personne.insertOne({ nom: "Karim" })
+MongoServerError[NotWritablePrimary]: not primary
+db.personne.countDocuments()
+3
+
+6. Panne du Primary et élection
+rs.status() : extrait
+term: Long('2')
+majorityVoteCount: 2
+name: 'localhost:27019', health: 1, state: 1, stateStr: 'PRIMARY'
+name: 'localhost:27020', health: 1, state: 2, stateStr: 'SECONDARY'
+syncSourceHost: 'localhost:27019' (27020)
+rs.status()
+BSONError: Invalid UTF-8 string in BSON document
+rs.status().members.map(...)
+BSONError: Invalid UTF-8 string in BSON document
+db.hello().primary
+localhost:27019
+
+7. Écriture après la panne (27019)
+db.hello().isWritablePrimary
+true
+use demo1
+already on db demo1
+db.personne.find()
+{ _id: ObjectId('6b1808131f3d54a12cecf922'), nom: 'Ali' }
+{ _id: ObjectId('6b1808131f3d54a12cecf924'), nom: 'Amine' }
+{ _id: ObjectId('6b1808131f3d54a12cecf923'), nom: 'Sara' }
+db.personne.insertOne({ nom: "Nadia" })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b180b09d1d79cf4c74b14ba')
+}
+db.personne.find()
+{ _id: ObjectId('6b1808131f3d54a12cecf922'), nom: 'Ali' }
+{ _id: ObjectId('6b1808131f3d54a12cecf924'), nom: 'Amine' }
+{ _id: ObjectId('6b1808131f3d54a12cecf923'), nom: 'Sara' }
+{ _id: ObjectId('6b180b09d1d79cf4c74b14ba'), nom: 'Nadia' }
+db.personne.countDocuments()
+4
+
+8. Redémarrage du serveur 27018
+[
+  { serveur: 'localhost:27018', role: 'SECONDARY', health: 1 },
+  { serveur: 'localhost:27019', role: 'PRIMARY', health: 1 },
+  { serveur: 'localhost:27020', role: 'SECONDARY', health: 1 }
+]
+Première vérification effectuée sur 27019 :
+db.hello().secondary
+false
+use demo1
+already on db demo1
+db.personne.find() : les quatre documents précédents.
+db.personne.countDocuments()
+4
+db.personne.findOne({ nom: "Nadia" })
+{ _id: ObjectId('6b180b09d1d79cf4c74b14ba'), nom: 'Nadia' }
+
+9. Resynchronisation (27018)
+db.hello().me
+localhost:27018
+db.hello().secondary
+true
+db.personne.find()
+{ _id: ObjectId('6b1808131f3d54a12cecf922'), nom: 'Ali' }
+{ _id: ObjectId('6b1808131f3d54a12cecf923'), nom: 'Sara' }
+{ _id: ObjectId('6b1808131f3d54a12cecf924'), nom: 'Amine' }
+{ _id: ObjectId('6b180b09d1d79cf4c74b14ba'), nom: 'Nadia' }
+db.personne.countDocuments()
+4
+db.personne.findOne({ nom: "Nadia" })
+{ _id: ObjectId('6b180b09d1d79cf4c74b14ba'), nom: 'Nadia' }
+
+10. Ajout de l'arbitre (27019)
+db.hello().isWritablePrimary
+true
+rs.addArb("localhost:27021")
+MongoServerError[NewReplicaSetConfigurationIncompatible]: Reconfig attempted to install a config that would change the implicit default write concern. Use the setDefaultRWConcern command to set a cluster-wide write concern and try the reconfig again.
+
+db.adminCommand({setDefaultRWConcern: 1, defaultWriteConcern: { w: "majority" }})
+{
+  defaultReadConcern: { level: 'local' },
+  defaultWriteConcern: { w: 'majority', wtimeout: 0 },
+  defaultWriteConcernSource: 'global',
+  defaultReadConcernSource: 'implicit',
+  ok: 1
+}
+rs.addArb("localhost:27021")
+{ ok: 1 }
+rs.status().members.map(...)
+[
+  { serveur: 'localhost:27018', role: 'SECONDARY', health: 1 },
+  { serveur: 'localhost:27019', role: 'PRIMARY', health: 1 },
+  { serveur: 'localhost:27020', role: 'SECONDARY', health: 1 },
+  { serveur: 'localhost:27021', role: 'ARBITER', health: 1 }
+]
+rs.config().members.find(m => m.host === "localhost:27021")
+{
+  _id: 3,
+  host: 'localhost:27021',
+  arbiterOnly: true,
+  buildIndexes: true,
+  hidden: false,
+  priority: 0,
+  tags: {},
+  secondaryDelaySecs: Long('0'),
+  votes: 1
+}
+rs.status().majorityVoteCount
+3

@@ -50,7 +50,7 @@ redis-cli
 Le client se connecte au serveur local à l'adresse 127.0.0.1 sur le port 6379.
 
 Enfin, j'ai testé la connexion à l'aide de la commande `PING`. Le serveur a renvoyé `PONG`, ce qui confirme son bon fonctionnement.
-![alt text](/captures/capture1.png)
+![alt text](/TP1/captures/capture1.png)
 *Figure : démarrage du serveur Redis et vérification de la connexion.*
 
 ### 1.3. Manipulation des clés et des valeurs
@@ -70,7 +70,7 @@ J'ai créé la clé `demo` avec la valeur « Bonjour », puis récupéré sa val
 
 La commande `DEL` a renvoyé la valeur 1, indiquant que la clé a bien été supprimée. La dernière commande `GET` a renvoyé `(nil)`, ce qui confirme que la clé n'existe plus.
 
-![alt text](/captures/capture2.png)
+![alt text](/TP1/captures/capture2.png)
 
 *Figure : réalisation des opérations CRUD dans Redis.*
 
@@ -92,7 +92,7 @@ J'ai utilisé la commande `INCR` pour incrémenter le compteur et la commande `D
 
 Ces opérations sont atomiques, ce qui permet d'éviter les pertes de mises à jour lorsque plusieurs clients incrémentent simultanément le même compteur.
 
-![alt text](/captures/capture3.png)
+![alt text](/TP1/captures/capture3.png)
 
 
 *Figure : incrémentation et décrémentation d'un compteur dans Redis.*
@@ -124,7 +124,7 @@ Les résultats -2 et `(nil)` confirment que Redis a automatiquement supprimé la
 
 Ce mécanisme est notamment utile pour gérer les données temporaires et les sessions utilisateurs.
 
-![alt text](/captures/capture4.png)
+![alt text](/TP1/captures/capture4.png)
 *Figure : définition et vérification de la durée de vie d'une clé.*
 
 ### 1.6. Manipulation des listes (Lists)
@@ -166,7 +166,7 @@ J'ai constaté que les listes Redis conservent l'ordre des éléments et accepte
 
 Après la dernière suppression, la liste contient de nouveau les deux éléments « BDA » et « Services Web ».
 
-![alt text](/captures/capture5.png)
+![alt text](/TP1/captures/capture5.png)
 
 *Figure : manipulation d'une liste dans Redis.*
 
@@ -197,7 +197,7 @@ SDIFF utilisateurs autresUtilisateurs
 ```
 
 L'union a renvoyé six utilisateurs distincts, l'intersection a renvoyé uniquement Samir et la différence a renvoyé Ines, Augustin et Marc.
-![alt text](/captures/capture6.png)
+![alt text](/TP1/captures/capture6.png)
 *Figure : manipulation des ensembles et opérations ensemblistes dans Redis.*
 
 ### 1.8. Manipulation des ensembles triés (Sorted Sets)
@@ -347,9 +347,9 @@ J'ai également testé une publication en l'absence d'abonné. La commande `PUBL
 
 Ce mécanisme permet ainsi de transmettre des messages en temps réel entre plusieurs clients.
 
-![alt text](/captures/capture7.png)
+![alt text](/TP1/captures/capture7.png)
 
-![alt text](/captures/capture8.png)
+![alt text](/TP1/captures/capture8.png)
 
 *Figure : communication entre deux clients Redis avec Pub/Sub.*
 
@@ -374,7 +374,7 @@ PUBLISH notes "Nouvelle note"
 J'ai constaté que seuls les messages publiés sur les canaux `mescours` et `mesnotes` ont été reçus. La publication sur le canal `notes` a renvoyé 0, car son nom ne correspond pas au motif `mes*`.
 
 La commande `PSUBSCRIBE` permet donc de s'abonner à plusieurs canaux sans préciser individuellement leurs noms.
-![alt text](/captures/capture9.png)
+![alt text](/TP1/captures/capture9.png)
 *Figure : abonnement par motif dans Redis.*
 
 ### 1.12. Gestion des bases de données Redis
@@ -413,7 +413,7 @@ En changeant de base, j'ai constaté que la clé `visiteurs` possède la valeur 
 
 Cette manipulation montre que les bases logiques Redis disposent d'espaces de clés distincts au sein d'un même serveur.
 
-![alt text](/captures/capture10.png)
+![alt text](/TP1/captures/capture10.png)
 
 *Figure : sélection et manipulation des bases de données Redis.*
 
@@ -448,7 +448,7 @@ KEYS *
 
 J'ai retrouvé les données sauvegardées avant le redémarrage, ce qui confirme le fonctionnement de la persistance RDB.
 
-![alt text](/captures/capture11.png)
+![alt text](/TP1/captures/capture11.png)
 
 ### Conclusion de la partie Redis
 

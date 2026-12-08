@@ -1,0 +1,103 @@
+TP2 - MongoDB : réplication et tolérance aux pannes
+
+1. Préparation (PowerShell)
+$env:Path += ";C:\Program Files\MongoDB\Server\9.0\bin"
+mongod --version
+mkdir C:\TP2-MongoDB
+cd C:\TP2-MongoDB
+mkdir disque1
+mkdir disque2
+mkdir disque3
+mkdir arbitre1
+
+2. Démarrage (trois terminaux PowerShell distincts)
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --replSet monReplicaSet --port 27018 --dbpath C:\TP2-MongoDB\disque1
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --replSet monReplicaSet --port 27019 --dbpath C:\TP2-MongoDB\disque2
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --replSet monReplicaSet --port 27020 --dbpath C:\TP2-MongoDB\disque3
+
+Get-NetTCPConnection -LocalPort 27018,27019,27020 -State Listen | Select-Object LocalPort, State
+
+3. Initialisation (Compass, port 27018)
+mongodb://localhost:27018/?directConnection=true
+rs.initiate({_id: "monReplicaSet", members: [{_id: 0, host: "localhost:27018"}]})
+db.hello().isWritablePrimary
+rs.add("localhost:27019")
+rs.add("localhost:27020")
+rs.status()
+rs.status().members.map(m => ({serveur: m.name, role: m.stateStr, health: m.health}))
+rs.config()
+
+4. Insertion (27018)
+use demo1
+db.createCollection("personne")
+db.personne.insertMany([{nom: "Ali"}, {nom: "Sara"}, {nom: "Amine"}])
+db.personne.find()
+db.personne.countDocuments()
+
+5. Lecture (27019)
+mongodb://localhost:27019/?directConnection=true
+db.hello().secondary
+db.getMongo().setReadPref("secondary")
+show collections
+db.personne.find()
+db.personne.countDocuments()
+// Correction : la base test était sélectionnée.
+use demo1
+db.getMongo().setReadPref("secondary")
+show collections
+db.personne.find()
+db.personne.countDocuments()
+
+6. Tentative d'écriture (27019)
+db.hello().secondary
+db.personne.insertOne({ nom: "Karim" })
+db.personne.countDocuments()
+
+7. Panne et élection
+// Ctrl+C dans le terminal PowerShell du port 27018.
+// Compass, port 27019 :
+rs.status()
+rs.status()
+rs.status().members.map(m => ({serveur: m.name, role: m.stateStr, health: m.health}))
+db.hello().primary
+
+8. Écriture après la panne (27019)
+db.hello().isWritablePrimary
+db.getMongo().setReadPref("primary")
+use demo1
+db.personne.find()
+db.personne.insertOne({ nom: "Nadia" })
+db.personne.find()
+db.personne.countDocuments()
+
+9. Redémarrage (PowerShell)
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --replSet monReplicaSet --port 27018 --dbpath C:\TP2-MongoDB\disque1
+// Compass, port 27019 :
+rs.status().members.map(m => ({serveur: m.name, role: m.stateStr, health: m.health}))
+// Première vérification effectuée par erreur sur 27019 :
+db.hello().secondary
+use demo1
+db.getMongo().setReadPref("secondary")
+db.personne.find()
+db.personne.countDocuments()
+db.personne.findOne({ nom: "Nadia" })
+
+10. Vérification sur le port 27018
+db.hello().me
+db.hello().secondary
+db.getMongo().setReadPref("secondary")
+db.personne.find()
+db.personne.countDocuments()
+db.personne.findOne({ nom: "Nadia" })
+
+11. Arbitre (nouveau terminal PowerShell)
+& "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe" --replSet monReplicaSet --port 27021 --dbpath C:\TP2-MongoDB\arbitre1
+// Compass, port 27019 :
+db.hello().isWritablePrimary
+rs.addArb("localhost:27021")
+db.adminCommand({setDefaultRWConcern: 1, defaultWriteConcern: { w: "majority" }})
+rs.addArb("localhost:27021")
+rs.status().members.map(m => ({serveur: m.name, role: m.stateStr, health: m.health}))
+rs.config()
+rs.config().members.find(m => m.host === "localhost:27021")
+rs.status().majorityVoteCount
