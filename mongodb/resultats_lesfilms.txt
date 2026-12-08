@@ -1,0 +1,2021 @@
+TP1 — Partie 3 : Prise en main de MongoDB 2
+Résultats copiés depuis Compass. Certaines sorties sont tronquées dans la copie originale.
+
+test> use lesfilms
+switched to db lesfilms
+
+
+================================================================
+=== Q1 — Vérifier l’importation
+================================================================
+lesfilms> db.films.countDocuments({})
+278
+
+
+================================================================
+=== Q2 — Observer la structure d’un document
+================================================================
+lesfilms> db.films.findOne()
+{
+      last_name: 'Duvall',
+      first_name: 'Robert',
+      birth_date: 1931
+    },
+    {
+      last_name: 'Sheen',
+      first_name: 'Martin',
+      birth_date: 1940
+    },
+    {
+      last_name: 'Bottoms',
+      first_name: 'Sam',
+      birth_date: 1955
+    },
+    {
+      last_name: 'Forrest',
+      first_name: 'Frederic',
+      birth_date: 1936
+    },
+    {
+      last_name: 'Hall',
+      first_name: 'Albert',
+      birth_date: 1937
+    }
+  ],
+  grades: [
+    {
+      note: 55,
+      grade: 'B'
+    },
+    {
+      note: 45,
+      grade: 'B'
+    },
+    {
+      note: 37,
+      grade: 'A'
+    },
+    {
+      note: 34,
+      grade: 'F'
+    }
+  ]
+}
+
+
+================================================================
+=== Q3 — Afficher les films d’action
+================================================================
+lesfilms> db.films.find({genre: "Action"})
+{
+  _id: 'movie:24',
+  title: 'Kill Bill : Volume 1',
+  year: 2003,
+  genre: 'Action',
+  summary: "Au cours d'une cérémonie de mariage en plein désert, un commando fait irruption dans la chapelle et tire sur les convives. Laissée pour morte, la Mariée enceinte retrouve ses esprits après un coma de quatre ans. Celle qui a auparavant exercé les fonctions de tueuse à gages au sein du Détachement International des Vipères Assassines n'a alors plus qu'une seule idée en tête : venger la mort de ses proches en éliminant tous les membres de l'organisation criminelle, dont leur chef Bill qu'elle se réserve pour la fin.",
+  country: 'US',
+  director: {
+    _id: 'artist:138',
+    last_name: 'Tarantino',
+    first_name: 'Quentin',
+    birth_date: 1963
+  },
+  actors: [
+    {
+      last_name: 'Thurman',
+      first_name: 'Uma',
+      birth_date: 1970
+    },
+    {
+      last_name: 'Liu',
+      first_name: 'Lucy',
+      birth_date: 1968
+    },
+    {
+      last_name: 'Carradine',
+      first_name: 'David',
+      birth_date: 1936
+    },
+    {
+      last_name: 'Madsen',
+      first_name: 'Michael',
+      birth_date: 1957
+    },
+    {
+      last_name: 'Hannah',
+{
+  _id: 'movie:98',
+  title: 'Gladiator',
+  year: 2000,
+  genre: 'Action',
+  summary: "Le général romain Maximus est le plus fidèle soutien de l'empereur Marc Aurèle, qu'il a conduit de victoire en victoire avec une bravoure et un dévouement exemplaires. Jaloux du prestige de Maximus, et plus encore de l'amour que lui voue l'empereur, le fils de Marc Aurèle, Commode, s'arroge brutalement le pouvoir, puis ordonne l'arrestation du général et son exécution. Maximus échappe à ses assassins mais ne peut empêcher le massacre de sa famille. Capturé par un marchand d'esclaves, il devient gladiateur et prépare sa vengeance.",
+  country: 'GB',
+  director: {
+    _id: 'artist:578',
+    last_name: 'Scott',
+    first_name: 'Ridley',
+    birth_date: 1937
+  },
+  actors: [
+    {
+      last_name: 'Harris',
+      first_name: 'Richard',
+      birth_date: 1930
+    },
+    {
+      last_name: 'Crowe',
+      first_name: 'Russell',
+      birth_date: 1964
+    },
+    {
+      last_name: 'Nielsen',
+      first_name: 'Connie',
+      birth_date: 1965
+    },
+    {
+      last_name: 'Reed',
+      first_name: 'Oliver',
+      birth_date: 1938
+    },
+    {
+      last_name: 'Jacobi',
+{
+  _id: 'movie:180',
+  title: 'Minority Report',
+  year: 2002,
+  genre: 'Action',
+  summary: "À Washington, en 2054, la société du futur a éradiqué le meurtre en se dotant du système de prévention / détection / répression le plus sophistiqué du monde. Dissimulés au cœur du Ministère de la Justice, trois extra-lucides captent les signes précurseurs des violences homicides et en adressent les images à leur contrôleur, John Anderton, le chef de la « Précrime » devenu justicier après la disparition tragique de son fils. Celui-ci n'a alors plus qu'à lancer son escouade aux trousses du « coupable »... Mais un jour se produit l'impensable : l'ordinateur lui renvoie sa propre image. D'ici 36 heures, Anderton aura assassiné un parfait étranger. Devenu la cible de ses propres troupes, Anderton prend la fuite. Son seul espoir pour déjouer le complot : dénicher sa future victime. Sa seule arme : les visions parcellaires, énigmatiques, de la plus fragile des Pré-Cogs : Agatha.",
+  country: 'US',
+  director: {
+    _id: 'artist:488',
+    last_name: 'Spielberg',
+    first_name: 'Steven',
+    birth_date: 1946
+  },
+  actors: [
+    {
+      last_name: 'Stormare',
+      first_name: 'Peter',
+      birth_date: 1953
+    },
+    {
+      last_name: 'Cruise',
+      first_name: 'Tom',
+      birth_date: 1962
+    },
+    {
+      last_name: 'Blake Nelson',
+      first_name: 'Tim',
+      birth_date: 1964
+    },
+    {
+      last_name: 'von Sydow',
+      first_name: 'Max',
+      birth_date: 1929
+    },
+    {
+      last_name: 'Morton',
+{
+  _id: 'movie:218',
+  title: 'Terminator',
+  year: 1984,
+  genre: 'Action',
+  summary: "À Los Angeles en 1984, un Terminator, cyborg surgi du futur, a pour mission d'exécuter Sarah Connor, une jeune femme dont l'enfant à naître doit sauver l'humanité. Kyle Reese, un résistant humain, débarque lui aussi pour combattre le robot, et aider la jeune femme...",
+  country: 'GB',
+  director: {
+    _id: 'artist:2710',
+    last_name: 'Cameron',
+    first_name: 'James',
+    birth_date: 1954
+  },
+  actors: [
+    {
+      last_name: 'Schwarzenegger',
+      first_name: 'Arnold',
+      birth_date: 1947
+    },
+    {
+      last_name: 'Winfield',
+      first_name: 'Paul',
+      birth_date: 1939
+    },
+    {
+      last_name: 'Biehn',
+      first_name: 'Michael',
+      birth_date: 1956
+    },
+    {
+      last_name: 'Hamilton',
+      first_name: 'Linda',
+      birth_date: 1956
+    },
+    {
+      last_name: 'Henriksen',
+{
+  _id: 'movie:280',
+  title: 'Terminator 2: Judgment Day',
+  year: 1991,
+  genre: 'Action',
+  summary: 'Nearly 10 years have passed since Sarah Connor was targeted for termination by a cyborg from the future. Now her son, John, the future leader of the resistance, is the target for a newer, more deadly terminator. Once again, the resistance has managed to send a protector back to attempt to save John and his mother Sarah.',
+  country: 'US',
+  director: {
+    _id: 'artist:2710',
+    last_name: 'Cameron',
+    first_name: 'James',
+    birth_date: 1954
+  },
+  actors: [
+    {
+      last_name: 'Patrick',
+      first_name: 'Robert',
+      birth_date: 1958
+    },
+    {
+      last_name: 'Furlong',
+      first_name: 'Edward',
+      birth_date: 1977
+    },
+    {
+      last_name: 'Schwarzenegger',
+      first_name: 'Arnold',
+      birth_date: 1947
+    },
+    {
+      last_name: 'Hamilton',
+      first_name: 'Linda',
+      birth_date: 1956
+    },
+    {
+      last_name: 'Boen',
+{
+  _id: 'movie:272',
+  title: 'Batman Begins',
+  year: 2005,
+  genre: 'Action',
+  summary: "Comment un homme seul peut-il changer le monde ? Telle est la question qui hante Bruce Wayne depuis cette nuit tragique où ses parents furent abattus sous ses yeux, dans une ruelle de Gotham City. Torturé par un profond sentiment de colère et de culpabilité, le jeune héritier de cette richissime famille fuit Gotham pour un long et discret voyage à travers le monde. Le but de ses pérégrinations : sublimer sa soif de vengeance en trouvant de nouveaux moyens de lutter contre l'injustice.",
+  country: 'GB',
+  director: {
+    _id: 'artist:525',
+    last_name: 'Nolan',
+    first_name: 'Christopher',
+    birth_date: 1970
+  },
+  actors: [
+    {
+      last_name: 'Oldman',
+      first_name: 'Gary',
+      birth_date: 1958
+    },
+    {
+      last_name: 'Wilkinson',
+      first_name: 'Tom',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Murphy',
+      first_name: 'Cillian',
+      birth_date: 1976
+    },
+    {
+      last_name: 'Bale',
+      first_name: 'Christian',
+      birth_date: 1974
+    },
+    {
+      last_name: 'Caine',
+{
+  _id: 'movie:346',
+  title: 'Les sept samouraïs',
+  year: 1954,
+  genre: 'Action',
+  summary: "Au XVIè siècle, au Japon, des paysans décident d'embaucher des samouraïs pour protéger leur village, et en trouvent sept. Ces hommes organisent la défense du village contre quarante brigands.",
+  country: 'JP',
+  director: {
+    _id: 'artist:5026',
+    last_name: 'Kurosawa',
+    first_name: 'Akira',
+    birth_date: 1910
+  },
+  actors: [
+    {
+      last_name: 'Mifune',
+      first_name: 'Toshirō',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Shimura',
+      first_name: 'Takashi',
+      birth_date: 1905
+    },
+    {
+      last_name: 'Chiaki',
+      first_name: 'Minoru',
+      birth_date: 1917
+    },
+    {
+      last_name: 'Inaba',
+      first_name: 'Yoshio',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Miyaguchi',
+{
+  _id: 'movie:562',
+  title: 'Piège de cristal',
+  year: 1988,
+  genre: 'Action',
+  summary: "John McClane, policier new-yorkais, est venu rejoindre pour les fêtes de Noël sa femme Holly, dont il est séparé depuis plusieurs mois, dans le secret espoir d'une réconciliation. Celle-ci est cadre dans une multinationale japonaise, la Nakatomi Corporation. Son patron, M. Takagi, donne une soirée en l'honneur de ses employés, à laquelle assiste McClane. Tandis qu'il s'isole pour téléphoner, un commando investit l'immeuble et coupe toutes les communications avec l'extérieur.",
+  country: 'US',
+  director: {
+    _id: 'artist:1090',
+    last_name: 'McTiernan',
+    first_name: 'John',
+    birth_date: 1951
+  },
+  actors: [
+    {
+      last_name: 'Willis',
+      first_name: 'Bruce',
+      birth_date: 1955
+    },
+    {
+      last_name: 'Rickman',
+      first_name: 'Alan',
+      birth_date: 1946
+    },
+    {
+      last_name: 'VelJohnson',
+      first_name: 'Reginald',
+      birth_date: 1952
+    },
+    {
+      last_name: 'Bedelia',
+      first_name: 'Bonnie',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Godunov',
+{
+  _id: 'movie:393',
+  title: 'Kill Bill : Volume 2',
+  year: 2004,
+  genre: 'Action',
+  summary: "Après s'être débarrassée de ses anciennes collègues Vernita Green et O-Ren Ishii, la Mariée poursuit sa quête vengeresse. Il lui reste à régler le sort de Budd puis de Elle Driver avant d'atteindre le but ultime : tuer Bill.",
+  country: 'US',
+  director: {
+    _id: 'artist:138',
+    last_name: 'Tarantino',
+    first_name: 'Quentin',
+    birth_date: 1963
+  },
+  actors: [
+    {
+      last_name: 'Thurman',
+      first_name: 'Uma',
+      birth_date: 1970
+    },
+    {
+      last_name: 'Liu',
+      first_name: 'Lucy',
+      birth_date: 1968
+    },
+    {
+      last_name: 'Carradine',
+      first_name: 'David',
+      birth_date: 1936
+    },
+    {
+      last_name: 'Madsen',
+      first_name: 'Michael',
+      birth_date: 1957
+    },
+    {
+      last_name: 'Hannah',
+{
+  _id: 'movie:603',
+  title: 'Matrix',
+  year: 1999,
+  genre: 'Action',
+  summary: "Programmeur anonyme dans un service administratif le jour, Thomas Anderson devient Neo la nuit venue. Sous ce pseudonyme, il est l'un des pirates les plus recherchés du cyber-espace. À cheval entre deux mondes, Neo est assailli par d'étranges songes et des messages cryptés provenant d'un certain Morpheus. Celui-ci l'exhorte à aller au-delà des apparences et à trouver la réponse à la question qui hante constamment ses pensées : qu'est-ce que la Matrice ? Nul ne le sait, et aucun homme n'est encore parvenu à en percer les défenses. Mais Morpheus est persuadé que Neo est l’Élu, le libérateur mythique de l'humanité annoncé selon la prophétie. Ensemble, ils se lancent dans une lutte sans retour contre la Matrice et ses terribles agents...",
+  country: 'AU',
+  director: {
+    _id: 'artist:9339',
+    last_name: 'Wachowski',
+    first_name: 'Lilly',
+    birth_date: 1967
+  },
+  actors: [
+    {
+      last_name: 'Moss',
+      first_name: 'Carrie-Anne',
+      birth_date: 1967
+    },
+    {
+      last_name: 'Pantoliano',
+      first_name: 'Joe',
+      birth_date: 1951
+    },
+    {
+      last_name: 'Weaving',
+      first_name: 'Hugo',
+      birth_date: 1960
+    },
+    {
+      last_name: 'Fishburne',
+      first_name: 'Laurence',
+      birth_date: 1961
+    },
+    {
+      last_name: 'Reeves',
+{
+  _id: 'movie:558',
+  title: 'Spider-Man 2',
+  year: 2004,
+  genre: 'Action',
+  summary: "2 ans après avoir choisi sa vie de super-héros, Peter Parker ne parvient plus à gérer sa double vie. Il perd son boulot, Mary-Jane sait qu'elle ne peut plus compter sur lui, et ses études prennent le même chemin. Il décide de raccrocher le costume de Spiderman. Son ami Harry lui présente un ami de son professeur de science, le bienveillant docteur Otto Octavius sur lequel il doit rédiger un mémoire. Celui-ci travaille sur la fusion qu'il croit pouvoir contrôler. Mais une démonstration de ses recherches tourne mal, et le docteur se voit doter de 4 membres mécaniques supplémentaires greffés sur sa colonne vertébrale et qui prennent le contrôle de son esprit...",
+  country: 'US',
+  director: {
+    _id: 'artist:7623',
+    last_name: 'Raimi',
+    first_name: 'Sam',
+    birth_date: 1959
+  },
+  actors: [
+    {
+      last_name: 'Dunst',
+      first_name: 'Kirsten',
+      birth_date: 1982
+    },
+    {
+      last_name: 'Molina',
+      first_name: 'Alfred',
+      birth_date: 1953
+    },
+    {
+      last_name: 'Maguire',
+      first_name: 'Tobey',
+      birth_date: 1975
+    },
+    {
+      last_name: 'Franco',
+      first_name: 'James',
+      birth_date: 1978
+    },
+    {
+      last_name: 'Harris',
+{
+  _id: 'movie:754',
+  title: 'Volte/Face',
+  year: 1997,
+  genre: 'Action',
+  summary: "Castor Troy, dangereux terroriste, est tombé dans le coma à la suite d'un affrontement avec Sean Archer, agent de la CIA. Grâce à une intervention chirurgicale, Archer prend le visage de Troy pour faire avouer au frère de ce dernier l'emplacement d'une bombe. Mais Troy sort du coma et prend à son tour le visage d'Archer.",
+  country: 'US',
+  director: {
+    _id: 'artist:11401',
+    last_name: 'Woo',
+    first_name: 'John',
+    birth_date: 1946
+  },
+  actors: [
+    {
+      last_name: 'Cage',
+      first_name: 'Nicolas',
+      birth_date: 1964
+    },
+    {
+      last_name: 'Travolta',
+      first_name: 'John',
+      birth_date: 1954
+    },
+    {
+      last_name: 'Allen',
+      first_name: 'Joan',
+      birth_date: 1956
+    }
+  ],
+  grades: [
+    {
+      note: 43,
+      grade: 'A'
+    },
+    {
+{
+  _id: 'movie:839',
+  title: 'Duel',
+  year: 1971,
+  genre: 'Action',
+  summary: "En Californie. David Mann est représentant de commerce. Il prend tranquillement la route, qui s'annonce des plus longues et des plus monotones, pour son travail. Il suit un énorme camion qui avance à faible allure et dégage une fumée gênante. Il finit par réussir à le doubler, mais le camion, capable de reprises étonnantes, déboîte aussitôt et le dépasse à son tour. David pense que le conducteur veut s'amuser.",
+  country: 'US',
+  director: {
+    _id: 'artist:488',
+    last_name: 'Spielberg',
+    first_name: 'Steven',
+    birth_date: 1946
+  },
+  actors: [
+    {
+      last_name: 'Weaver',
+      first_name: 'Dennis',
+      birth_date: 1924
+    },
+    {
+      last_name: 'Firestone',
+      first_name: 'Eddie',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Scott',
+      first_name: 'Jacqueline',
+      birth_date: 1932
+    }
+  ],
+  grades: [
+    {
+      note: 21,
+      grade: 'F'
+    },
+    {
+{
+  _id: 'movie:861',
+  title: 'Total Recall',
+  year: 1990,
+  genre: 'Action',
+  summary: "2048, Doug Quaid rêve chaque nuit qu'il est sur la planète Mars à la recherche de la belle Melina. Sa femme, Lori, s'efforce de dissiper ce fantasme. Doug va bientôt s'apercevoir que son rêve était artificiel et que sa femme est une espionne chargée de veiller à son reconditionnement mental. Il se souvient d'un séjour réel sur Mars, à l’époque où il était l'agent le plus redouté du cruel Coohagen. Il décide de s'envoler sur Mars à la recherche de son énigmatique passé.",
+  country: 'US',
+  director: {
+    _id: 'artist:10491',
+    last_name: 'Verhoeven',
+    first_name: 'Paul',
+    birth_date: 1938
+  },
+  actors: [
+    {
+      last_name: 'Cox',
+      first_name: 'Ronny',
+      birth_date: 1938
+    },
+    {
+      last_name: 'Schwarzenegger',
+      first_name: 'Arnold',
+      birth_date: 1947
+    },
+    {
+      last_name: 'Bell',
+      first_name: 'Marshall',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Stone',
+      first_name: 'Sharon',
+      birth_date: 1958
+    },
+    {
+      last_name: 'Ticotin',
+{
+  _id: 'movie:949',
+  title: 'Heat',
+  year: 1995,
+  genre: 'Action',
+  summary: "Hanna, lieutenant de police aguerri qui ne vit que pour son métier, entreprend de traquer sans relâche Neil McCauley, malfrat de haut vol sur le point de se retirer des affaires. Quand Neil dirige un hold-up spéctaculaire, qu'il espère être son dernier, un de ses complices abat les convoyeurs. Furieux, Neil décide de le liquider, mais l'homme s'enfuit.",
+  country: 'US',
+  director: {
+    _id: 'artist:638',
+    last_name: 'Mann',
+    first_name: 'Michael',
+    birth_date: 1943
+  },
+  actors: [
+    {
+      last_name: 'De Niro',
+      first_name: 'Robert',
+      birth_date: 1943
+    },
+    {
+      last_name: 'Pacino',
+      first_name: 'Al',
+      birth_date: 1940
+    },
+    {
+      last_name: 'Sizemore',
+      first_name: 'Tom',
+      birth_date: 1961
+    },
+    {
+      last_name: 'Kilmer',
+      first_name: 'Val',
+      birth_date: 1959
+    },
+    {
+      last_name: 'Venora',
+{
+  _id: 'movie:967',
+  title: 'Spartacus',
+  year: 1960,
+  genre: 'Action',
+  summary: "Italie, 73 av. J.C. Esclave devenu gladiateur, Spartacus est épargné par un de ses compagnons d'infortune dans un combat à mort. Ce répit soulève en lui plus que jamais le souffle de la révolte, et après avoir brisé ses chaînes, il enjoint les autres esclaves à faire de même. Rapidement à la tête d'une colossale armée, Spartacus entend rejoindre le port de Brides au sud du pays pour prendre la mer à bord des navires ciliciens. Mais l'Empire romain ne l'entend pas de cette oreille et lance ses légions à la poursuite des esclaves révoltés...",
+  country: 'US',
+  director: {
+    _id: 'artist:240',
+    last_name: 'Kubrick',
+    first_name: 'Stanley',
+    birth_date: 1928
+  },
+  actors: [
+    {
+      last_name: 'Douglas',
+      first_name: 'Kirk',
+      birth_date: 1916
+    },
+    {
+      last_name: 'Olivier',
+      first_name: 'Laurence',
+      birth_date: 1907
+    },
+    {
+      last_name: 'Gavin',
+      first_name: 'John',
+      birth_date: 1931
+    },
+    {
+      last_name: 'Laughton',
+      first_name: 'Charles',
+      birth_date: 1899
+    },
+    {
+      last_name: 'Simmons',
+{
+  _id: 'movie:1571',
+  title: 'Die Hard 4 : Retour en enfer',
+  year: 2007,
+  genre: 'Action',
+  summary: "Pour sa quatrième aventure, l'inspecteur John McClane se trouve confronté à un nouveau genre de terrorisme. Le réseau informatique national qui contrôle absolument toutes les communications, les transports et l'énergie des États-Unis, est détruit de façon systématique, plongeant le pays dans le chaos. Le cerveau qui est derrière le complot a tout calculé à la perfection. Ou presque... Il n'avait pas prévu McClane, un flic de la vieille école qui connait deux ou trois trucs efficaces pour déjouer les attaques terroristes.",
+  country: 'GB',
+  director: {
+    _id: 'artist:3950',
+    last_name: 'Wiseman',
+    first_name: 'Len',
+    birth_date: 1973
+  },
+  actors: [
+    {
+      last_name: 'Willis',
+      first_name: 'Bruce',
+      birth_date: 1955
+    },
+    {
+      last_name: 'Curtis',
+      first_name: 'Cliff',
+      birth_date: 1968
+    },
+    {
+      last_name: 'Long',
+      first_name: 'Justin',
+      birth_date: 1978
+    },
+    {
+      last_name: 'Olyphant',
+      first_name: 'Timothy',
+      birth_date: 1968
+    },
+    {
+      last_name: 'Q',
+{
+  _id: 'movie:1572',
+  title: 'Une Journée en enfer',
+  year: 1995,
+  genre: 'Action',
+  summary: "Décidément, John McLane ne peut jamais avoir la paix ! Après avoir libéré un building des mains d'un terroriste, après avoir sauvé sa femme d'un avion en perdition, le voilà aux prises avec un psychopathe qui le fait jouer à un « Jacques a dit » meurtrier. Les règles sont simples, si il ne résout pas les énigmes posées, une bombe explose dans un lieu public.",
+  country: 'US',
+  director: {
+    _id: 'artist:1090',
+    last_name: 'McTiernan',
+    first_name: 'John',
+    birth_date: 1951
+  },
+  actors: [
+    {
+      last_name: 'Willis',
+      first_name: 'Bruce',
+      birth_date: 1955
+    },
+    {
+      last_name: 'L. Jackson',
+      first_name: 'Samuel',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Greene',
+      first_name: 'Graham',
+      birth_date: 1952
+    },
+    {
+      last_name: 'Camp',
+      first_name: 'Colleen',
+      birth_date: 1953
+    },
+    {
+      last_name: 'Irons',
+{
+  _id: 'movie:1573',
+  title: '58 minutes pour vivre',
+  year: 1990,
+  genre: 'Action',
+  summary: "L'inspecteur de police McClane attend que l'avion de son épouse atterrisse dans un aéroport international proche de Washington. D'étranges allers et venues attirent son attention. Il suit des hommes qui communiquent discrètement entre eux jusqu'au sous-sol de l'aéroport. Là, des inconnus tirent sur lui et des mercenaires prennent le contrôle de l’aéroport, coupant toute communication avec l'extérieur. Les passagers des avions prêts à l'atterrissage, dont la femme de McClane, n'ont plus que cinquante-huit minutes pour vivre !",
+  country: 'US',
+  director: {
+    _id: 'artist:16938',
+    last_name: 'Harlin',
+    first_name: 'Renny',
+    birth_date: 1959
+  },
+  actors: [
+    {
+      last_name: 'Willis',
+      first_name: 'Bruce',
+      birth_date: 1955
+    },
+    {
+      last_name: 'VelJohnson',
+      first_name: 'Reginald',
+      birth_date: 1952
+    },
+    {
+      last_name: 'Bedelia',
+      first_name: 'Bonnie',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Atherton',
+      first_name: 'William',
+      birth_date: 1947
+    },
+    {
+      last_name: 'Nero',
+{
+    first_name: 'Philippe',
+    birth_date: 1933
+  },
+  actors: [
+    {
+      last_name: 'Belmondo',
+      first_name: 'Jean-Paul',
+      birth_date: 1933
+    },
+    {
+      last_name: 'Celi',
+      first_name: 'Adolfo',
+      birth_date: 1922
+    },
+    {
+      last_name: 'Servais',
+      first_name: 'Jean',
+      birth_date: 1910
+    },
+    {
+      last_name: 'Dorléac',
+      first_name: 'Françoise',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Renant',
+      first_name: 'Simone',
+      birth_date: 1911
+    }
+  ],
+  grades: [
+    {
+      note: 4,
+      grade: 'D'
+    },
+    {
+      note: 30,
+      grade: 'E'
+    },
+    {
+      note: 34,
+      grade: 'E'
+    },
+    {
+      note: 28,
+      grade: 'F'
+    }
+  ]
+}
+Type "it" for more
+
+
+================================================================
+=== Q4 — Compter les films d’action
+================================================================
+lesfilms> db.films.countDocuments({genre: "Action"})
+36
+
+
+================================================================
+=== Q5 — Films d’action produits en France
+================================================================
+lesfilms> db.films.find({genre: "Action", country: "FR"})
+{
+  _id: 'movie:4034',
+  title: "L'Homme de Rio",
+  year: 1964,
+  genre: 'Action',
+  summary: "Le deuxième classe Adrien Dufourquet est témoin de l'enlèvement de sa fiancée Agnès, fille d'un célèbre ethnologue. Il part à sa recherche, qui le mène au Brésil, et met au jour un trafic de statuettes indiennes.",
+  country: 'FR',
+  director: {
+    _id: 'artist:34613',
+    last_name: 'de Broca',
+    first_name: 'Philippe',
+    birth_date: 1933
+  },
+  actors: [
+    {
+      last_name: 'Belmondo',
+      first_name: 'Jean-Paul',
+      birth_date: 1933
+    },
+    {
+      last_name: 'Celi',
+      first_name: 'Adolfo',
+      birth_date: 1922
+    },
+    {
+      last_name: 'Servais',
+      first_name: 'Jean',
+      birth_date: 1910
+    },
+    {
+      last_name: 'Dorléac',
+      first_name: 'Françoise',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Renant',
+{
+  _id: 'movie:9322',
+  title: 'Nikita',
+  year: 1990,
+  genre: 'Action',
+  summary: "Le braquage d'une pharmacie par une bande de junkies en manque de drogue tourne mal : une fusillade cause la mort de plusieurs personnes dont un policier, abattu par la jeune Nikita. Condamnée à la prison à perpétuité, celle-ci fait bientôt la rencontre de Bob, un homme mystérieux qui contraint la jeune femme à travailler secrètement pour le gouvernement. Après quelques rébellions lors d'un entraînement intensif de plusieurs années, Nikita devient un agent hautement qualifié des services secrets, capable désormais selon Bob d'évoluer seule à l'extérieur. Celui-ci espère d'ailleurs s'en assurer lors d'une terrible mise à l'épreuve, dans laquelle Nikita doit éliminer un pilier de la mafia asiatique au beau milieu d'un restaurant bondé...",
+  country: 'FR',
+  director: {
+    _id: 'artist:59',
+    last_name: 'Besson',
+    first_name: 'Luc',
+    birth_date: 1959
+  },
+  actors: [
+    {
+      last_name: 'Reno',
+      first_name: 'Jean',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Duret',
+      first_name: 'Marc',
+      birth_date: 1957
+    },
+    {
+      last_name: 'Karyo',
+      first_name: 'Tchéky',
+      birth_date: 1953
+    },
+    {
+      last_name: 'Parillaud',
+      first_name: 'Anne',
+      birth_date: 1960
+    },
+    {
+      last_name: 'Fontana',
+    {
+      last_name: 'Dalban',
+      first_name: 'Robert',
+      birth_date: 1903
+    },
+    {
+      last_name: 'Blier',
+      first_name: 'Bernard',
+      birth_date: 1916
+    },
+    {
+      last_name: 'Rich',
+      first_name: 'Claude',
+      birth_date: 1929
+    },
+    {
+      last_name: 'Sinjen',
+      first_name: 'Sabine',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Lefebvre',
+      first_name: 'Jean',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Bertin',
+      first_name: 'Pierre',
+      birth_date: 1891
+    },
+    {
+      last_name: 'Blanche',
+      first_name: 'Francis',
+      birth_date: 1919
+    }
+  ],
+  grades: [
+    {
+      note: 35,
+      grade: 'C'
+    },
+    {
+      note: 48,
+      grade: 'F'
+    },
+    {
+      note: 64,
+      grade: 'C'
+    },
+    {
+      note: 42,
+      grade: 'F'
+    }
+  ]
+}
+
+
+================================================================
+=== Q6 — Films d’action français en 1963
+================================================================
+lesfilms> db.films.find({genre: "Action", country: "FR", year: 1963})
+{
+      birth_date: 1929
+    },
+    {
+      last_name: 'Sinjen',
+      first_name: 'Sabine',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Lefebvre',
+      first_name: 'Jean',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Bertin',
+      first_name: 'Pierre',
+      birth_date: 1891
+    },
+    {
+      last_name: 'Blanche',
+      first_name: 'Francis',
+      birth_date: 1919
+    }
+  ],
+  grades: [
+    {
+      note: 35,
+      grade: 'C'
+    },
+    {
+      note: 48,
+      grade: 'F'
+    },
+    {
+      note: 64,
+      grade: 'C'
+    },
+    {
+      note: 42,
+      grade: 'F'
+    }
+  ]
+}
+lesfilms> db.films.find({genre: "Action", country: "FR", year: 1963})
+{
+      birth_date: 1929
+    },
+    {
+      last_name: 'Sinjen',
+      first_name: 'Sabine',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Lefebvre',
+      first_name: 'Jean',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Bertin',
+      first_name: 'Pierre',
+      birth_date: 1891
+    },
+    {
+      last_name: 'Blanche',
+      first_name: 'Francis',
+      birth_date: 1919
+    }
+  ],
+  grades: [
+    {
+      note: 35,
+      grade: 'C'
+    },
+    {
+      note: 48,
+      grade: 'F'
+    },
+    {
+      note: 64,
+      grade: 'C'
+    },
+    {
+      note: 42,
+      grade: 'F'
+    }
+  ]
+}
+
+
+================================================================
+=== Q7 — Afficher les films sans les grades
+================================================================
+lesfilms> db.films.find(
+...   {genre: "Action", country: "FR"},
+...   {grades: 0}
+... )
+{
+  _id: 'movie:4034',
+  title: "L'Homme de Rio",
+  year: 1964,
+  genre: 'Action',
+  summary: "Le deuxième classe Adrien Dufourquet est témoin de l'enlèvement de sa fiancée Agnès, fille d'un célèbre ethnologue. Il part à sa recherche, qui le mène au Brésil, et met au jour un trafic de statuettes indiennes.",
+  country: 'FR',
+  director: {
+    _id: 'artist:34613',
+    last_name: 'de Broca',
+    first_name: 'Philippe',
+    birth_date: 1933
+  },
+  actors: [
+    {
+      last_name: 'Belmondo',
+      first_name: 'Jean-Paul',
+      birth_date: 1933
+    },
+    {
+      last_name: 'Celi',
+      first_name: 'Adolfo',
+      birth_date: 1922
+    },
+    {
+      last_name: 'Servais',
+      first_name: 'Jean',
+      birth_date: 1910
+    },
+    {
+      last_name: 'Dorléac',
+      first_name: 'Françoise',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Renant',
+{
+  _id: 'movie:9322',
+  title: 'Nikita',
+  year: 1990,
+  genre: 'Action',
+  summary: "Le braquage d'une pharmacie par une bande de junkies en manque de drogue tourne mal : une fusillade cause la mort de plusieurs personnes dont un policier, abattu par la jeune Nikita. Condamnée à la prison à perpétuité, celle-ci fait bientôt la rencontre de Bob, un homme mystérieux qui contraint la jeune femme à travailler secrètement pour le gouvernement. Après quelques rébellions lors d'un entraînement intensif de plusieurs années, Nikita devient un agent hautement qualifié des services secrets, capable désormais selon Bob d'évoluer seule à l'extérieur. Celui-ci espère d'ailleurs s'en assurer lors d'une terrible mise à l'épreuve, dans laquelle Nikita doit éliminer un pilier de la mafia asiatique au beau milieu d'un restaurant bondé...",
+  country: 'FR',
+  director: {
+    _id: 'artist:59',
+    last_name: 'Besson',
+    first_name: 'Luc',
+    birth_date: 1959
+  },
+  actors: [
+    {
+      last_name: 'Reno',
+      first_name: 'Jean',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Duret',
+      first_name: 'Marc',
+      birth_date: 1957
+    },
+    {
+      last_name: 'Karyo',
+      first_name: 'Tchéky',
+      birth_date: 1953
+    },
+    {
+      last_name: 'Parillaud',
+      first_name: 'Anne',
+      birth_date: 1960
+    },
+    {
+      last_name: 'Fontana',
+{
+    birth_date: 1926
+  },
+  actors: [
+    {
+      last_name: 'Ventura',
+      first_name: 'Lino',
+      birth_date: 1919
+    },
+    {
+      last_name: 'Frank',
+      first_name: 'Horst',
+      birth_date: 1929
+    },
+    {
+      last_name: 'Dalban',
+      first_name: 'Robert',
+      birth_date: 1903
+    },
+    {
+      last_name: 'Blier',
+      first_name: 'Bernard',
+      birth_date: 1916
+    },
+    {
+      last_name: 'Rich',
+      first_name: 'Claude',
+      birth_date: 1929
+    },
+    {
+      last_name: 'Sinjen',
+      first_name: 'Sabine',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Lefebvre',
+      first_name: 'Jean',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Bertin',
+      first_name: 'Pierre',
+      birth_date: 1891
+    },
+    {
+      last_name: 'Blanche',
+      first_name: 'Francis',
+      birth_date: 1919
+    }
+  ]
+}
+
+
+================================================================
+=== Q8 — Afficher les films sans identifiant
+================================================================
+lesfilms> db.films.find(
+...   {genre: "Action", country: "FR"},
+...   {_id: 0}
+... )
+{
+  title: "L'Homme de Rio",
+  year: 1964,
+  genre: 'Action',
+  summary: "Le deuxième classe Adrien Dufourquet est témoin de l'enlèvement de sa fiancée Agnès, fille d'un célèbre ethnologue. Il part à sa recherche, qui le mène au Brésil, et met au jour un trafic de statuettes indiennes.",
+  country: 'FR',
+  director: {
+    _id: 'artist:34613',
+    last_name: 'de Broca',
+    first_name: 'Philippe',
+    birth_date: 1933
+  },
+  actors: [
+    {
+      last_name: 'Belmondo',
+      first_name: 'Jean-Paul',
+      birth_date: 1933
+    },
+    {
+      last_name: 'Celi',
+      first_name: 'Adolfo',
+      birth_date: 1922
+    },
+    {
+      last_name: 'Servais',
+      first_name: 'Jean',
+      birth_date: 1910
+    },
+    {
+      last_name: 'Dorléac',
+      first_name: 'Françoise',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Renant',
+      first_name: 'Simone',
+{
+  title: 'Nikita',
+  year: 1990,
+  genre: 'Action',
+  summary: "Le braquage d'une pharmacie par une bande de junkies en manque de drogue tourne mal : une fusillade cause la mort de plusieurs personnes dont un policier, abattu par la jeune Nikita. Condamnée à la prison à perpétuité, celle-ci fait bientôt la rencontre de Bob, un homme mystérieux qui contraint la jeune femme à travailler secrètement pour le gouvernement. Après quelques rébellions lors d'un entraînement intensif de plusieurs années, Nikita devient un agent hautement qualifié des services secrets, capable désormais selon Bob d'évoluer seule à l'extérieur. Celui-ci espère d'ailleurs s'en assurer lors d'une terrible mise à l'épreuve, dans laquelle Nikita doit éliminer un pilier de la mafia asiatique au beau milieu d'un restaurant bondé...",
+  country: 'FR',
+  director: {
+    _id: 'artist:59',
+    last_name: 'Besson',
+    first_name: 'Luc',
+    birth_date: 1959
+  },
+  actors: [
+    {
+      last_name: 'Reno',
+      first_name: 'Jean',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Duret',
+      first_name: 'Marc',
+      birth_date: 1957
+    },
+    {
+      last_name: 'Karyo',
+      first_name: 'Tchéky',
+      birth_date: 1953
+    },
+    {
+      last_name: 'Parillaud',
+      first_name: 'Anne',
+      birth_date: 1960
+    },
+    {
+      last_name: 'Fontana',
+      first_name: 'Patrick',
+{
+      last_name: 'Dalban',
+      first_name: 'Robert',
+      birth_date: 1903
+    },
+    {
+      last_name: 'Blier',
+      first_name: 'Bernard',
+      birth_date: 1916
+    },
+    {
+      last_name: 'Rich',
+      first_name: 'Claude',
+      birth_date: 1929
+    },
+    {
+      last_name: 'Sinjen',
+      first_name: 'Sabine',
+      birth_date: 1942
+    },
+    {
+      last_name: 'Lefebvre',
+      first_name: 'Jean',
+      birth_date: 1920
+    },
+    {
+      last_name: 'Bertin',
+      first_name: 'Pierre',
+      birth_date: 1891
+    },
+    {
+      last_name: 'Blanche',
+      first_name: 'Francis',
+      birth_date: 1919
+    }
+  ],
+  grades: [
+    {
+      note: 35,
+      grade: 'C'
+    },
+    {
+      note: 48,
+      grade: 'F'
+    },
+    {
+      note: 64,
+      grade: 'C'
+    },
+    {
+      note: 42,
+      grade: 'F'
+    }
+  ]
+}
+
+
+================================================================
+=== Q9 — Afficher les titres et les grades
+================================================================
+lesfilms> db.films.find(
+...   {genre: "Action", country: "FR"},
+...   {title: 1, grades: 1, _id: 0}
+... )
+{
+  title: "L'Homme de Rio",
+  grades: [
+    {
+      note: 4,
+      grade: 'D'
+    },
+    {
+      note: 30,
+      grade: 'E'
+    },
+    {
+      note: 34,
+      grade: 'E'
+    },
+    {
+      note: 28,
+      grade: 'F'
+    }
+  ]
+}
+{
+  title: 'Nikita',
+  grades: [
+    {
+      note: 88,
+      grade: 'F'
+    },
+    {
+      note: 36,
+      grade: 'C'
+    },
+    {
+      note: 74,
+      grade: 'D'
+    },
+    {
+      note: 62,
+      grade: 'D'
+    }
+  ]
+}
+{
+  title: 'Les tontons flingueurs',
+  grades: [
+    {
+      note: 35,
+      grade: 'C'
+    },
+    {
+      note: 48,
+      grade: 'F'
+    },
+    {
+      note: 64,
+      grade: 'C'
+    },
+    {
+      note: 42,
+      grade: 'F'
+    }
+  ]
+}
+
+
+================================================================
+=== Q10 — Au moins une note supérieure à 10
+================================================================
+lesfilms> db.films.find(
+...   {genre: "Action", country: "FR", "grades.note": {$gt: 10}},
+...   {title: 1, grades: 1, _id: 0}
+... )
+{
+  title: "L'Homme de Rio",
+  grades: [
+    {
+      note: 4,
+      grade: 'D'
+    },
+    {
+      note: 30,
+      grade: 'E'
+    },
+    {
+      note: 34,
+      grade: 'E'
+    },
+    {
+      note: 28,
+      grade: 'F'
+    }
+  ]
+}
+{
+  title: 'Nikita',
+  grades: [
+    {
+      note: 88,
+      grade: 'F'
+    },
+    {
+      note: 36,
+      grade: 'C'
+    },
+    {
+      note: 74,
+      grade: 'D'
+    },
+    {
+      note: 62,
+      grade: 'D'
+    }
+  ]
+}
+{
+  title: 'Les tontons flingueurs',
+  grades: [
+    {
+      note: 35,
+      grade: 'C'
+    },
+    {
+      note: 48,
+      grade: 'F'
+    },
+    {
+      note: 64,
+      grade: 'C'
+    },
+    {
+      note: 42,
+      grade: 'F'
+    }
+  ]
+}
+
+
+================================================================
+=== Q11 — Toutes les notes supérieures à 10
+================================================================
+Commande non exécutée dans le journal fourni.
+
+
+================================================================
+=== Q12 — Afficher les différents genres
+================================================================
+lesfilms> db.films.distinct("genre")
+[
+  'Action',          'Adventure',
+  'Aventure',        'Comedy',
+  'Comédie',         'Crime',
+  'Drama',           'Drame',
+  'Fantastique',     'Fantasy',
+  'Guerre',          'Histoire',
+  'Horreur',         'Musique',
+  'Mystery',         'Mystère',
+  'Romance',         'Science Fiction',
+  'Science-Fiction', 'Thriller',
+  'War',             'Western'
+]
+
+
+================================================================
+=== Q13 — Afficher les différents grades
+================================================================
+lesfilms> db.films.distinct("grades.grade")
+[ 'A', 'B', 'C', 'D', 'E', 'F' ]
+
+
+================================================================
+=== Q14 — Films avec au moins un des trois artistes
+================================================================
+lesfilms> db.films.find({
+...   "actors._id": {$in: ["artist:4", "artist:18", "artist:11"]}
+... })
+lesfilms> db.films.countDocuments({"actors._id": {$exists: true}})
+0
+
+
+================================================================
+=== Q15 — Films sans résumé
+================================================================
+lesfilms> db.films.find({summary: {$exists: false}})
+
+
+================================================================
+=== Q16 — Films avec Leonardo DiCaprio en 1997
+================================================================
+lesfilms> db.films.find({
+...   actors: {
+...     $elemMatch: {
+...       first_name: "Leonardo",
+...       last_name: "DiCaprio"
+...     }
+...   },
+...   year: 1997
+... })
+{
+      birth_date: 1966
+    },
+    {
+      last_name: 'Fisher',
+      first_name: 'Frances',
+      birth_date: 1952
+    },
+    {
+      last_name: 'DiCaprio',
+      first_name: 'Leonardo',
+      birth_date: 1974
+    },
+    {
+      last_name: 'Bates',
+      first_name: 'Kathy',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Stuart',
+      first_name: 'Gloria',
+      birth_date: 1910
+    }
+  ],
+  grades: [
+    {
+      note: 40,
+      grade: 'C'
+    },
+    {
+      note: 91,
+      grade: 'B'
+    },
+    {
+      note: 45,
+      grade: 'D'
+    },
+    {
+      note: 7,
+      grade: 'A'
+    }
+  ]
+}
+
+
+================================================================
+=== Q17 — Films avec Leonardo DiCaprio ou sortis en 1997
+================================================================
+lesfilms> db.films.find({
+...   $or: [
+...     {
+...       actors: {
+...         $elemMatch: {
+...           first_name: "Leonardo",
+...           last_name: "DiCaprio"
+...         }
+...       }
+...     },
+...     {year: 1997}
+...   ]
+... })
+{
+  _id: 'movie:184',
+  title: 'Jackie Brown',
+  year: 1997,
+  genre: 'Crime',
+  summary: "Hôtesse de l'air, Jackie Brown arrondit ses fins de mois en convoyant de l'argent liquide pour le compte de Ordell Robbie, trafiquant d'armes. Quand la police et le FBI lui signifient qu'ils comptent sur elle pour faire tomber Robbie, Jackie Brown échafaude un plan audacieux.",
+  country: 'US',
+  director: {
+    _id: 'artist:138',
+    last_name: 'Tarantino',
+    first_name: 'Quentin',
+    birth_date: 1963
+  },
+  actors: [
+    {
+      last_name: 'Tucker',
+      first_name: 'Chris',
+      birth_date: 1971
+    },
+    {
+      last_name: 'De Niro',
+      first_name: 'Robert',
+      birth_date: 1943
+    },
+    {
+      last_name: 'Grier',
+      first_name: 'Pam',
+      birth_date: 1949
+    },
+    {
+      last_name: 'L. Jackson',
+      first_name: 'Samuel',
+      birth_date: 1948
+    },
+    {
+      last_name: 'Keaton',
+      first_name: 'Michael',
+      birth_date: 1951
+    },
+    {
+      last_name: 'Fonda',
+      first_name: 'Bridget',
+      birth_date: 1964
+    },
+    {
+      last_name: 'Bowen',
+      first_name: 'Michael',
+      birth_date: 1953
+    },
+    {
+      last_name: 'Forster',
+      first_name: 'Robert',
+      birth_date: 1941
+    }
+  ],
+{
+  _id: 'movie:330',
+  title: 'Le monde perdu : Jurassic Park',
+  year: 1997,
+  genre: 'Aventure',
+  summary: "Quatre ans après le terrible fiasco de son Jurassic Park, le milliardaire John Hammond rappelle le Dr Ian Malcolm pour l'informer de son nouveau projet. Sur une île déserte, voisine du parc, vivent en liberté des centaines de dinosaures de toutes tailles et de toutes espèces. Ce sont des descendants des animaux clonés en laboratoire. D'abord réticent, Ian se décide à rejoindre le docteur quand il apprend que sa fiancée fait partie de l'expédition scientifique. Il ignore qu'une autre expédition qui n'a pas les mêmes buts est également en route.",
+  country: 'US',
+  director: {
+    _id: 'artist:488',
+    last_name: 'Spielberg',
+    first_name: 'Steven',
+    birth_date: 1946
+  },
+  actors: [
+    {
+      last_name: 'Moore',
+      first_name: 'Julianne',
+      birth_date: 1960
+    },
+    {
+      last_name: 'Howard',
+      first_name: 'Arliss',
+      birth_date: 1954
+    },
+    {
+      last_name: 'Goldblum',
+      first_name: 'Jeff',
+      birth_date: 1952
+    },
+    {
+      last_name: 'Attenborough',
+      first_name: 'Richard',
+      birth_date: 1923
+    },
+    {
+      last_name: 'Postlethwaite',
+      first_name: 'Pete',
+      birth_date: 1945
+    },
+    {
+      last_name: 'Vaughn',
+      first_name: 'Vince',
+      birth_date: 1970
+    }
+  ],
+  grades: [
+    {
+      note: 59,
+      grade: 'B'
+    },
+    {
+      note: 78,
+      grade: 'D'
+    },
+    {
+      note: 72,
+      grade: 'C'
+    },
+    {
+      note: 29,
+      grade: 'E'
+    }
+{
+  _id: 'movie:563',
+  title: 'Starship Troopers',
+  year: 1997,
+  genre: 'Aventure',
+  summary: "Au XXIVe siècle, une fédération musclée fait régner sur la Terre l'ordre et la vertu, exhortant sans relâche la jeunesse à la lutte, au devoir, à l'abnégation et au sacrifice de soi. Mais aux confins de la galaxie, une armée d'arachnides se dresse contre l'espèce humaine et ces insectes géants rasent en quelques secondes la ville de Buenos-Aires. Cinq jeunes gens, cinq volontaires à peine sortis du lycée, pleins d'ardeurs et de courage, partent en mission dans l'espace pour combattre les envahisseurs. Ils sont loin de se douter de ce qui les attend.",
+  country: 'US',
+  director: {
+    _id: 'artist:10491',
+    last_name: 'Verhoeven',
+    first_name: 'Paul',
+    birth_date: 1938
+  },
+  actors: [
+    {
+      last_name: 'Meyer',
+      first_name: 'Dina',
+      birth_date: 1968
+    },
+    {
+      last_name: 'Brown',
+      first_name: 'Clancy',
+      birth_date: 1959
+    },
+    {
+      last_name: 'Richards',
+      first_name: 'Denise',
+      birth_date: 1971
+    },
+    {
+      last_name: 'Ironside',
+      first_name: 'Michael',
+      birth_date: 1950
+    },
+    {
+      last_name: 'Van Dien',
+      first_name: 'Casper',
+      birth_date: 1968
+    },
+    {
+      last_name: 'Busey',
+      first_name: 'Jake',
+{
+  _id: 'movie:597',
+  title: 'Titanic',
+  year: 1997,
+  genre: 'Drame',
+  summary: 'Southampton, 10 avril 1912. Le paquebot le plus grand et le plus moderne du monde, réputé pour son insubmersibilité, le « Titanic », appareille pour son premier voyage. 4 jours plus tard, il heurte un iceberg. À son bord, un artiste pauvre et une grande bourgeoise tombent amoureux.',
+  country: 'US',
+  director: {
+    _id: 'artist:2710',
+    last_name: 'Cameron',
+    first_name: 'James',
+    birth_date: 1954
+  },
+  actors: [
+    {
+      last_name: 'Winslet',
+      first_name: 'Kate',
+      birth_date: 1975
+    },
+    {
+      last_name: 'Zane',
+      first_name: 'Billy',
+      birth_date: 1966
+    },
+    {
+      last_name: 'Fisher',
+      first_name: 'Frances',
+      birth_date: 1952
+    },
+    {
+      last_name: 'DiCaprio',
+      first_name: 'Leonardo',
+      birth_date: 1974
+    },
+    {
+      last_name: 'Bates',
+      first_name: 'Kathy',
+      birth_date: 1948
+{
+  _id: 'movie:754',
+  title: 'Volte/Face',
+  year: 1997,
+  genre: 'Action',
+  summary: "Castor Troy, dangereux terroriste, est tombé dans le coma à la suite d'un affrontement avec Sean Archer, agent de la CIA. Grâce à une intervention chirurgicale, Archer prend le visage de Troy pour faire avouer au frère de ce dernier l'emplacement d'une bombe. Mais Troy sort du coma et prend à son tour le visage d'Archer.",
+  country: 'US',
+  director: {
+    _id: 'artist:11401',
+    last_name: 'Woo',
+    first_name: 'John',
+    birth_date: 1946
+  },
+  actors: [
+    {
+      last_name: 'Cage',
+      first_name: 'Nicolas',
+      birth_date: 1964
+    },
+    {
+      last_name: 'Travolta',
+      first_name: 'John',
+      birth_date: 1954
+    },
+    {
+      last_name: 'Allen',
+      first_name: 'Joan',
+      birth_date: 1956
+    }
+  ],
+  grades: [
+    {
+      note: 43,
+      grade: 'A'
+    },
+    {
+      note: 43,
+      grade: 'F'
+    },
+    {
+      note: 100,
+      grade: 'B'
+    },
+    {
+      note: 3,
+      grade: 'B'
+    }
+  ]
+}
+{
+  _id: 'movie:2817',
+  title: 'On connaît la chanson',
+  year: 1997,
+  genre: 'Drame',
+  summary: "Odile et Claude forment un couple routinier. Claude voit d'un mauvais œil le retour à Paris de Nicolas, un ancien amant d'Odile. Odile projette, quant à elle, d'acheter un grand appartement. Elle s'adresse à Marc, agent immobilier dont Camille, la sœur d'Odile, guide et étudiante en Histoire, s'éprend lors d'une visite des lieux. Mais Camille est sans le savoir convoitée par Simon, employé du tyrannique Marc, et qui partage avec elle la passion de l'Histoire. Simon pratique sans conviction son métier d'agent immobilier, en faisant notamment visiter à Nicolas une trentaine d'appartements.",
+  country: 'IT',
+  director: {
+    _id: 'artist:11983',
+    last_name: 'Resnais',
+    first_name: 'Alain',
+    birth_date: 1922
+  },
+  actors: [
+    {
+      last_name: 'Wilson',
+      first_name: 'Lambert',
+      birth_date: 1958
+    },
+    {
+      last_name: 'Birkin',
+      first_name: 'Jane',
+      birth_date: 1946
+    },
+    {
+      last_name: 'Borgeaud',
+      first_name: 'Nelly',
+      birth_date: 1931
+    },
+    {
+      last_name: 'Dussollier',
+      first_name: 'André',
+      birth_date: 1946
+    },
+    {
+      last_name: 'Azéma',
+      first_name: 'Sabine',
+      birth_date: 1949
+    },
+    {
+      last_name: 'Roussillon',
+      first_name: 'Jean-Paul',
+      birth_date: 1931
+    },
+    {
+      last_name: 'Arditi',
+      first_name: 'Pierre',
+{
+  _id: 'movie:27205',
+  title: 'Inception',
+  year: 2010,
+  genre: 'Action',
+  summary: "Dom Cobb est un voleur expérimenté, le meilleur dans l'art dangereux de l'extraction, voler les secrets les plus intimes enfouis au plus profond du subconscient durant une phase de rêve, lorsque l'esprit est le plus vulnérable. Les capacités de Cobb ont fait des envieux dans le monde tourmenté de l'espionnage industriel alors qu'il devient fugitif en perdant tout ce qu'il a un jour aimé. Une chance de se racheter lui est alors offerte. Une ultime mission grâce à laquelle il pourrait retrouver sa vie passée mais uniquement s'il parvient à accomplir l'impossible inception.",
+  country: 'GB',
+  director: {
+    _id: 'artist:525',
+    last_name: 'Nolan',
+    first_name: 'Christopher',
+    birth_date: 1970
+  },
+  actors: [
+    {
+      last_name: 'Murphy',
+      first_name: 'Cillian',
+      birth_date: 1976
+    },
+    {
+      last_name: 'Hardy',
+      first_name: 'Tom',
+      birth_date: 1977
+    },
+    {
+      last_name: 'Watanabe',
+      first_name: 'Ken',
+      birth_date: 1959
+    },
+    {
+      last_name: 'DiCaprio',
+      first_name: 'Leonardo',
+      birth_date: 1974
+    },
+    {
+      last_name: 'Cotillard',
+      first_name: 'Marion',
+      birth_date: 1975
+    },
+    {
+      last_name: 'Gordon-Levitt',
+{
+  _id: 'movie:68718',
+  title: 'Django Unchained',
+  year: 2012,
+  genre: 'Drame',
+  summary: 'Dans le sud des États-Unis, deux ans avant la guerre de Sécession, le Dr King Schultz, un chasseur de primes allemand, fait l’acquisition de Django, un esclave qui peut l’aider à traquer les frères Brittle, les meurtriers qu’il recherche. Schultz promet à Django de lui rendre sa liberté lorsqu’il aura capturé les Brittle – morts ou vifs.  Alors que les deux hommes pistent les dangereux criminels, Django n’oublie pas que son seul but est de retrouver Broomhilda, sa femme, dont il fut séparé à cause du commerce des esclaves…  Lorsque Django et Schultz arrivent dans l’immense plantation du puissant Calvin Candie, ils éveillent les soupçons de Stephen, un esclave qui sert Candie et a toute sa confiance. Le moindre de leurs mouvements est désormais épié par une dangereuse organisation de plus en plus proche… Si Django et Schultz veulent espérer s’enfuir avec Broomhilda, ils vont devoir choisir entre l’indépendance et la solidarité, entre le sacrifice et la survie…',
+  country: 'US',
+  director: {
+    _id: 'artist:138',
+    last_name: 'Tarantino',
+    first_name: 'Quentin',
+    birth_date: 1963
+  },
+  actors: [
+    {
+      last_name: 'Foxx',
+      first_name: 'Jamie',
+      birth_date: 1967
+    },
+    {
+      last_name: 'Remar',
+      first_name: 'James',
+      birth_date: 1953
+    },
+    {
+      last_name: 'L. Jackson',
+      first_name: 'Samuel',
+      birth_date: 1948
+    },
+    {
+      last_name: 'DiCaprio',
+      first_name: 'Leonardo',
+      birth_date: 1974
+    },
+    {
+      last_name: 'Washington',
+      first_name: 'Kerry',
+      birth_date: 1977
+    },
+    {
+      last_name: 'Waltz',
+      first_name: 'Christoph',
+      birth_date: 1956
+    },
+    {
+      last_name: 'Goggins',
+      first_name: 'Walton',
+      birth_date: 1971
+    },
+    {
+      last_name: 'Christopher',
+      first_name: 'Dennis',
+      birth_date: 1955
+    }
+  ],
+  grades: [
+    {
+{
+  _id: 'movie:281957',
+  title: 'The Revenant',
+  year: 2015,
+  genre: 'Western',
+  summary: 'Dans une Amérique profondément sauvage, le trappeur Hugh Glass est sévèrement blessé et laissé pour mort par un traître de son équipe, John Fitzgerald. Avec sa seule volonté pour unique arme, Glass doit affronter un environnement hostile, un hiver brutal et des tribus guerrières, dans une inexorable lutte pour sa survie, portée par un intense désir de vengeance. [ le film est le remake de :  Le Convoi sauvage (1971)  ]',
+  country: 'CA',
+  director: {
+    _id: 'artist:223',
+    last_name: 'González Iñárritu',
+    first_name: 'Alejandro',
+    birth_date: 1963
+  },
+  actors: [
+    {
+      last_name: 'Hardy',
+      first_name: 'Tom',
+      birth_date: 1977
+    },
+    {
+      last_name: 'DiCaprio',
+      first_name: 'Leonardo',
+      birth_date: 1974
+    },
+    {
+      last_name: 'Gleeson',
+      first_name: 'Domhnall',
+      birth_date: 1983
+    },
+    {
+      last_name: 'Poulter',
+      first_name: 'Will',
+      birth_date: 1993
+    },
+    {
+      last_name: 'Anderson',
+      first_name: 'Paul',
+      birth_date: 1978
+    },
+    {
+      last_name: 'Carter',
+      first_name: 'Brad',
+      birth_date: 1973
+    }
+  ],
+  grades: [
+    {
+      note: 76,
+      grade: 'A'
+    },
+    {
+      note: 25,
+      grade: 'B'
+    },
+    {
+      note: 24,
+
+lesfilms>
