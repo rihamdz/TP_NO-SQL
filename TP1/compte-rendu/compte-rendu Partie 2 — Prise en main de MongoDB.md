@@ -27,7 +27,7 @@ mongorestore --archive="C:\Users\kaddo\Downloads\sampledata.archive" --port=2701
 
 Le paramètre `--archive` permet d'indiquer le fichier à restaurer, tandis que `--nsInclude` permet de sélectionner uniquement les collections de la base `sample_mflix`.
 
-![alt text](TP1/captures/capture12.png.png)
+![alt text](/TP1/captures/capture12.png.png)
 La restauration s'est déroulée avec succès.
 
 ## 4. Découverte de la base de données
@@ -58,7 +58,7 @@ J'ai constaté qu'un document MongoDB peut contenir différents types de donnée
 - Des dates, comme `released`.
 - Un identifiant unique `_id` de type ObjectId.
 
- ![alt text](TP1/captures/capture13.png)
+ ![alt text](/TP1/captures/capture13.png)
 
 Cette structure permet de regrouper plusieurs informations liées à un film dans un même document.
 
